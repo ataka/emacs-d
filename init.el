@@ -105,23 +105,17 @@
 	       (tcode-set-action-to-table '(29 9) "虍")
 	       )))
 
-;;
 ;; T-Code extended zap to char.
-;;
 (global-set-key "\M-z" 'tcode-zap-to-char)
 
-;;
 ;; toggle help
-;;
 (defun tcode-toggle-delete-char ()
   (interactive)
   (if (eq tcode-auto-help 'delete-the-char)
       (setq tcode-auto-help t)
     (setq tcode-auto-help 'delete-the-char)))
 
-;;
 ;; Set Shift-space toggle-input-method.
-;;
 (defun insert-space-and-toggle-input-method ()
   (interactive)
   (unless (or (bolp)
@@ -134,9 +128,7 @@
     (global-set-key [?\S- ] 'insert-space-and-toggle-input-method)
   (global-set-key "\C- " 'insert-space-and-toggle-input-method))
 
-;;
 ;; Set Ctrl-space kkc region.
-;;
 (setq tcode-kkc-toroku 1)
 
 (defun tcode-kkc-region-with-gud ()

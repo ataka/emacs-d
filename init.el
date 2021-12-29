@@ -221,6 +221,10 @@
     :custom ((imenu-list-size . 30)
              (imenu-list-position . 'left))))
 
+(leaf fcopy
+  :ensure t
+  :bind (("C-c k" . fcopy)))
+
 (leaf magit
   :ensure t
   :bind (("C-c v" . magit-status)))

@@ -33,6 +33,160 @@
 (define-key mode-specific-map "U" 'quickurl-browse-url-ask)
 
 ;;
+;; T-Code
+;;
+;; (let ((tcdir (expand-file-name "~/project/tc")))
+;;   (unless (member tcdir load-path)
+;;     (setq load-path (append (cons tcdir
+;;                                   (seq-filter (lambda (f) (not (string-match "\\.elc?$" f))) (cddr directory-files tcdir t))) load-path))))
+
+(let ((tcdir (expand-file-name "~/project/tc")))
+  (unless (member tcdir load-path)
+    (setq load-path (cons tcdir load-path))))
+
+(setq tcode-data-directory "~/.emacs.d/tcode/")
+(setq eelll-text (expand-file-name "EELLLTXT.ataka" tcode-data-directory))
+(setq tcode-record-file-name
+      (expand-file-name "tc-record.txt" tcode-data-directory))
+(setq tcode-input-statistics-file-name
+      (expand-file-name "tc-stat.txt" tcode-data-directory))
+(setq eelll-expert nil)
+(setq tcode-auto-help 'delete-the-char)
+
+(add-hook 'tcode-ready-hook
+	  '(lambda ()
+;; 	     (if (y-or-n-p "Dvorak keyboard? ")
+;; 		 (tcode-set-key-layout "dvorak")
+;; 	       (set-tcode-mode-key "/" nil)
+;; 	       (setq tcode-input-command-list
+;; 		     (cons 'nxml-electric-slash tcode-input-command-list)))
+	     (tcode-set-key-layout "dvorak")
+	     (setq tcode-input-command-list
+		   (cons 'org-self-insert-command tcode-input-command-list))
+	     (tcode-initialize-input-statistics)
+	     (set-tcode-mode-key "\\" 'tcode-insert-ya-outset)
+;	     (set-tcode-mode-key "[" 'tcode-katakana-previous-char)
+;	     (set-tcode-mode-key "]" 'tcode-mazegaki-show-yomi-region))
+	     ))
+
+(setq tcode-default-input-method "japanese-TT-Code")
+(add-hook 'tcode-after-load-table-hook
+	  '(lambda ()
+	     (when (memq tcode-input-method '(ttcode))
+	       (tcode-set-action-to-table '(24 1) "辰")
+	       (tcode-set-action-to-table '(6 19) "刀")
+	       (tcode-set-action-to-table '(7 28) "臣")
+
+	       (tcode-set-action-to-table '(14 4) "彡")
+	       (tcode-set-action-to-table '(20 4) "广")
+	       (tcode-set-action-to-table '(21 4) "厂")
+	       (tcode-set-action-to-table '(22 4) "尸")
+	       (tcode-set-action-to-table '(23 4) "囗")
+	       (tcode-set-action-to-table '(24 4) "匚")
+	       (tcode-set-action-to-table '(25 5) "几")
+	       (tcode-set-action-to-table '(26 5) "且")
+	       (tcode-set-action-to-table '(27 5) "弓")
+	       (tcode-set-action-to-table '(28 5) "酉")
+	       (tcode-set-action-to-table '(29 5) "其")
+	       (tcode-set-action-to-table '(25 7) "舟")
+	       (tcode-set-action-to-table '(26 7) "馬")
+	       (tcode-set-action-to-table '(27 7) "禾")
+	       (tcode-set-action-to-table '(28 7) "貝")
+	       (tcode-set-action-to-table '(29 7) "彳")
+	       (tcode-set-action-to-table '(25 8) "隹")
+	       (tcode-set-action-to-table '(26 8) "頁")
+	       (tcode-set-action-to-table '(27 8) "廴")
+	       (tcode-set-action-to-table '(28 8) "巾")
+	       (tcode-set-action-to-table '(29 8) "扁")
+	       (tcode-set-action-to-table '(25 9) "髟")
+	       (tcode-set-action-to-table '(26 9) "殳")
+	       (tcode-set-action-to-table '(27 9) "攵")
+	       (tcode-set-action-to-table '(28 9) "斤")
+	       (tcode-set-action-to-table '(29 9) "虍")
+	       )))
+
+;;
+;; T-Code extended zap to char.
+;;
+(global-set-key "\M-z" 'tcode-zap-to-char)
+
+;;
+;; toggle help
+;;
+(defun tcode-toggle-delete-char ()
+  (interactive)
+  (if (eq tcode-auto-help 'delete-the-char)
+      (setq tcode-auto-help t)
+    (setq tcode-auto-help 'delete-the-char)))
+
+;;
+;; Set Shift-space toggle-input-method.
+;;
+(defun insert-space-and-toggle-input-method ()
+  (interactive)
+  (unless (or (bolp)
+	      (= (preceding-char) ?、)
+	      (= (preceding-char) ?。))
+    (insert " "))
+  (toggle-input-method))
+
+(if (memq window-system '(x w32 mac))
+    (global-set-key [?\S- ] 'insert-space-and-toggle-input-method)
+  (global-set-key "\C- " 'insert-space-and-toggle-input-method))
+
+;;
+;; Set Ctrl-space kkc region.
+;;
+(setq tcode-kkc-toroku 1)
+
+(defun tcode-kkc-region-with-gud ()
+  (interactive)
+  (if (tcode-on-p)
+      (call-interactively 'tcode-kkc-region)
+    (require 'gud)
+    (call-interactively 'gud-break)))
+
+(define-key ctl-x-map " " 'tcode-kkc-region-with-gud)
+(add-hook 'gdb-mode-hook
+	  '(lambda ()
+	     (define-key ctl-x-map " " 'tcode-kkc-region-with-gud)))
+
+;;;; Dvorak 対応
+;;     (mapcar
+;;      (function
+;;       (lambda (elm)
+;;        (let ((code (car elm))
+;; 	     (key (cdr elm)))
+;; 	 (set-tcode-mode-key key nil code))))
+;;     ;; 対応 (キーアドレス . 実際に入力される文字)
+;;     '(( 0 .  ?1) ( 1 . ?2) ( 2 . ?3) ( 3 . ?4) ( 4 . ?5) ; 一段目左
+;;       ( 5 .  ?6) ( 6 . ?7) ( 7 . ?8) ( 8 . ?9) ( 9 . ?0) ; 一段目右
+;;
+;;       (10 .  ?') (11 . ?,) (12 . ?.) (13 . ?p) (14 . ?y) ; 二段目左
+;;       (15 .  ?f) (16 . ?g) (17 . ?c) (18 . ?r) (19 . ?l) ; 二段目右
+;;
+;;       (20 .  ?a) (21 . ?o) (22 . ?e) (23 . ?u) (24 . ?i) ; 三段目左
+;;       (25 .  ?d) (26 . ?h) (27 . ?t) (28 . ?n) (29 . ?s) ; 三段目右
+;;
+;;       (30 . ?\;) (31 . ?q) (32 . ?j) (33 . ?k) (34 . ?x) ; 四段目左
+;;       (35 .  ?b) (36 . ?m) (37 . ?w) (38 . ?v) (39 . ?z))) ; 四段目右
+
+;; (setq special-display-buffer-names
+;;       '(("*T-Code Help*"
+;; 	 (name . "TC Help")
+;; 	 (top .  -1)
+;; 	 (left . -1)
+;; 	 (width . 63)
+;; 	 (minibuffer . nil)
+;; 	 (menu-bar-lines . nil)
+;; 	 (tool-bar-lines . nil)
+;; 	 (left-fringe . 0)
+;; 	 (right-fringe . 0)
+;; 	 (vertical-scroll-bars . right)
+;; 	 )))
+(require 'tc-setup)
+
+
 (provide 'init)
 
 ;;; init.el ends here

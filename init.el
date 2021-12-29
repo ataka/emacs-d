@@ -228,6 +228,11 @@
     :ensure t
     :custom ((imenu-list-size . 30)
              (imenu-list-position . 'left))))
+
+(leaf magit
+  :ensure t
+  :bind (("C-c v" . magit-status)))
+
 (provide 'init)
 
 ;;; init.el ends here

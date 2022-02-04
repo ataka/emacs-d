@@ -221,6 +221,14 @@
     :custom ((imenu-list-size . 30)
              (imenu-list-position . 'left))))
 
+(leaf clmemo
+  :ensure t
+  :bind (("C-x M" . clmemo))
+  :custom ((add-log-mailing-address . "masayuki.ataka@gmail.com")
+           (add-log-full-name . "Masayuki Ataka")
+           (clmemo-file-name . "~/Documents/cwbinder/cwmemo/clmemo.txt")
+           (clmemo-time-string-with-weekday . t)))
+
 (leaf fcopy
   :ensure t
   :bind (("C-c k" . fcopy)))

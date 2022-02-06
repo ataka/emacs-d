@@ -227,7 +227,12 @@
   :custom ((add-log-mailing-address . "masayuki.ataka@gmail.com")
            (add-log-full-name . "Masayuki Ataka")
            (clmemo-file-name . "~/Documents/cwbinder/cwmemo/clmemo.txt")
-           (clmemo-time-string-with-weekday . t)))
+           (clmemo-time-string-with-weekday . t))
+  :config
+  (leaf blgrep
+    :ensure t
+    :custom ((blgrep-buffer-name-alias-alist . '(("clmemo" . "~/Documents/cwbinder/cwmemo/clmemo.txt")))))
+)
 
 (leaf fcopy
   :ensure t

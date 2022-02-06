@@ -44,12 +44,7 @@
   (unless (member tcdir load-path)
     (setq load-path (cons tcdir load-path))))
 
-(setq tcode-data-directory "~/.emacs.d/tcode/")
-(setq eelll-text (expand-file-name "EELLLTXT.ataka" tcode-data-directory))
-(setq tcode-record-file-name
-      (expand-file-name "tc-record.txt" tcode-data-directory))
-(setq tcode-input-statistics-file-name
-      (expand-file-name "tc-stat.txt" tcode-data-directory))
+(setq tcode-init-file-name "~/.emacs.d/.tc")
 (setq eelll-expert nil)
 (setq tcode-auto-help 'delete-the-char)
 

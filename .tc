@@ -1,0 +1,10 @@
+;;; -*-emacs-lisp-*- This file is automatically created
+(setq tcode-data-directory (expand-file-name ".emacs.d/tcode/"))
+(setq tcode-default-input-method "japanese-TT-Code")
+(setq tcode-key-layout "dvorak")
+
+(setq eelll-text (expand-file-name "EELLLTXT.ataka" tcode-data-directory))
+(setq tcode-record-file-name
+      (expand-file-name "tc-record.txt" tcode-data-directory))
+(setq tcode-input-statistics-file-name
+      (expand-file-name "tc-stat.txt" tcode-data-directory))

@@ -265,6 +265,10 @@
   :ensure t
   :mode "\\.md\\'")
 
+(leaf textile-mode
+  :ensure t
+  :mode "\\.textile\\'")
+
 (provide 'init)
 
 ;;; init.el ends here

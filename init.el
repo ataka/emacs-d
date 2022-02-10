@@ -207,7 +207,8 @@
 
     :config
     ;; initialize leaf-keywords.el
-    (leaf-keywords-init)))
+    (leaf-keywords-init))
+  )
 
 (leaf leaf
   :config
@@ -215,6 +216,29 @@
     :ensure t
     :custom ((imenu-list-size . 30)
              (imenu-list-position . 'left))))
+
+;;
+;; Pre-installed Packages
+;;
+
+(leaf nxml
+  :bind (("C-c C-e" . 'my-nxml-insert-tag)
+         ("C-c C-p" . 'my-nxml-insert-paragraph))
+  :init
+  (defun my-nxml-insert-tag ()
+    (interactive)
+    (insert "<")
+    (call-interactively 'nxml-complete)
+    (nxml-balanced-close-start-tag-inline))
+  (defun my-nxml-insert-paragraph ()
+    (interactive)
+    (insert "<p")
+    (call-interactively 'nxml-balanced-close-start-tag-inline))
+  )
+
+;;
+;; Post-installed Packages
+;;
 
 (leaf clmemo
   :ensure t

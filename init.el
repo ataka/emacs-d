@@ -261,6 +261,10 @@
   :ensure t
   :bind (("C-c v" . magit-status)))
 
+(leaf markdown-mode
+  :ensure t
+  :mode "\\.md\\'")
+
 (provide 'init)
 
 ;;; init.el ends here

@@ -322,7 +322,21 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(package-selected-packages '(blackout el-get hydra leaf-keywords leaf)))
+ '(package-selected-packages '(blackout el-get hydra leaf-keywords leaf))
+ '(safe-local-variable-values
+   '((eval
+      (lambda nil
+        (when
+            (and
+             (not
+              (null buffer-file-name))
+             (string-match-p "\\.md\\'" buffer-file-name)
+             (not
+              (string= major-mode "logseq-mode")))
+          (logseq-mode))))
+     (clmemo-mode . t)
+     (eval load
+           (expand-file-name "blog.el" ".")))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.

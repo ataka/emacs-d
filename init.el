@@ -213,6 +213,11 @@
 ;; 	 )))
 (require 'tc-setup)
 
+;;
+;; Logseq
+;;
+(when (file-exists-p "~/project/logseq/logseq.el")
+  (load "~/project/logseq/logseq.el"))
 
 
 ;;

@@ -33,6 +33,46 @@
 (define-key mode-specific-map "U" 'quickurl-browse-url-ask)
 
 ;;
+;; abbrev & skeleton
+;;
+(setq abbrev-file-name "~/.emacs.d/abbrev.defs")
+(quietly-read-abbrev-file)
+
+;; (define-abbrev nxml-mode-abbrev-table "4" "" 'nxml-skeleton-4)
+;; (define-abbrev nxml-mode-abbrev-table "5" "" 'nxml-skeleton-5)
+;; (define-abbrev nxml-mode-abbrev-table "p" "" 'nxml-skeleton-pre)
+;; (define-abbrev nxml-mode-abbrev-table "k" "" 'nxml-skeleton-kbd)
+;; (define-abbrev nxml-mode-abbrev-table "s" "" 'nxml-skeleton-samp)
+;; (define-abbrev nxml-mode-abbrev-table "c" "" 'nxml-skeleton-code)
+;; (define-abbrev nxml-mode-abbrev-table "l" "" 'nxml-skeleton-li)
+;; (define-abbrev nxml-mode-abbrev-table "u" "" 'nxml-skeleton-ul)
+;; (define-abbrev nxml-mode-abbrev-table "o" "" 'nxml-skeleton-ol)
+
+(define-skeleton nxml-skeleton-h4 "h4 element" nil
+  "<h4>"  _  "</h4>\n")
+(define-skeleton nxml-skeleton-h5 "h5 element" nil
+  "<h5>"  _  "</h5>\n")
+(define-skeleton nxml-skeleton-pre "pre element" nil
+  "<pre class=\"sample\">" _ "</pre>\n")
+(define-skeleton nxml-skeleton-kbd "kbd element" nil
+  "<kbd>"  _  "</kbd>")
+(define-skeleton nxml-skeleton-samp "samp element" nil
+  "<samp>"  _  "</samp>")
+(define-skeleton nxml-skeleton-code "code element" nil
+  "<code>"  _  "</code>")
+(define-skeleton nxml-skeleton-li "li element" nil
+  > "<li>"  _  "</li>\n")
+(define-skeleton nxml-skeleton-ul "ul element" nil
+  "<ul>\n"
+  > "<li>"_"</li>\n"
+  "</ul>")
+(define-skeleton nxml-skeleton-ol "ol element" nil
+  "<ol>\n"
+  > "<li>"_"</li>\n"
+  "</ol>")
+
+
+;;
 ;; T-Code
 ;;
 ;; (let ((tcdir (expand-file-name "~/project/tc")))

@@ -1,0 +1,14 @@
+;;-*-coding: utf-8;-*-
+
+(define-abbrev-table 'nxml-mode-abbrev-table
+  '(
+    ("4" "" nxml-skeleton-h4 9)
+    ("5" "" nxml-skeleton-h5 1)
+    ("c" "" nxml-skeleton-code 0)
+    ("k" "" nxml-skeleton-kbd 4)
+    ("l" "" nxml-skeleton-li 0)
+    ("o" "" nxml-skeleton-ol 0)
+    ("p" "" nxml-skeleton-pre 4)
+    ("s" "" nxml-skeleton-samp 3)
+    ("u" "" nxml-skeleton-ul 17)
+   ))

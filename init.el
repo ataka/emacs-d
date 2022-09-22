@@ -7,6 +7,7 @@
 ;;
 (tool-bar-mode -1)
 (column-number-mode t)
+(setq make-backup-files nil)
 
 ;; Column
 (setq-default tab-width 4)

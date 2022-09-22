@@ -1,14 +1,33 @@
 ;;-*-coding: utf-8;-*-
+(define-abbrev-table 'logseq-mode-abbrev-table
+  '(
+    ("avsbdl" "AVSampleBufferDisplayLayer" nil :count 0)
+    ("bt" "Bluetooth" nil :count 3)
+    ("ena" "Exposure Notification Privacy-preserving Analytics Architecture" nil :count 0)
+    ("frd" "Firebase Realtime Database" nil :count 0)
+    ("pb" "CVPixelBuffer" nil :count 3)
+    ("pip" "Picture in Picture" nil :count 4)
+    ("pipc" "AVPictureInPictureController" nil :count 1)
+    ("sb" "CMSampleBuffer" nil :count 1)
+    ("sbdl" "AVSampleBufferDisplayLayer" nil :count 0)
+    ("sc" "Swift Concurrency" nil :count 2)
+    ("sti" "CMSampleTimingInfo" nil :count 1)
+    ("vc" "ViewController" nil :count 0)
+    ("vm" "ViewModel" nil :count 0)
+    ("口" "ViewModel" nil :count 1)
+    ("念" "ViewController" nil :count 0)
+   ))
 
 (define-abbrev-table 'nxml-mode-abbrev-table
   '(
-    ("4" "" nxml-skeleton-h4 9)
-    ("5" "" nxml-skeleton-h5 1)
-    ("c" "" nxml-skeleton-code 0)
-    ("k" "" nxml-skeleton-kbd 4)
-    ("l" "" nxml-skeleton-li 0)
-    ("o" "" nxml-skeleton-ol 0)
-    ("p" "" nxml-skeleton-pre 4)
-    ("s" "" nxml-skeleton-samp 3)
-    ("u" "" nxml-skeleton-ul 17)
+    ("4" "" nxml-skeleton-4 :count 0)
+    ("5" "" nxml-skeleton-5 :count 0)
+    ("c" "" nxml-skeleton-code :count 0)
+    ("k" "" nxml-skeleton-kbd :count 0)
+    ("l" "" nxml-skeleton-li :count 2)
+    ("o" "" nxml-skeleton-ol :count 0)
+    ("p" "" nxml-skeleton-pre :count 0)
+    ("s" "" nxml-skeleton-samp :count 0)
+    ("u" "" nxml-skeleton-ul :count 0)
    ))
+

@@ -29,6 +29,7 @@
 (define-key mode-specific-map "g" 'grep)
 (define-key mode-specific-map "o" 'occur)
 (define-key mode-specific-map "p" 'package-list-packages)
+(define-key mode-specific-map "r" 'revert-buffer)
 (define-key mode-specific-map "u" 'browse-url-at-point)
 (define-key mode-specific-map "U" 'quickurl-browse-url-ask)
 

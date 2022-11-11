@@ -73,6 +73,10 @@
   > "<li>"_"</li>\n"
   "</ol>")
 
+
+;;
+;; packages in ~/project
+;;
 
 ;;
 ;; T-Code
@@ -220,6 +224,21 @@
 ;;
 (when (file-exists-p "~/project/logseq/logseq.el")
   (load "~/project/logseq/logseq.el"))
+
+;;
+;; Chatwork
+;;
+(when (file-exists-p "~/project/chatwork/chatwork.el")
+  (load "~/project/chatwork/chatwork.el")
+
+  ;; Chatwork Token
+  (require 'auth-source)
+  (setq chatwork-token (funcall (plist-get (nth 0 (auth-source-search :machine "localhost" :login "cw-ataka" :port "22")) :secret)))
+
+  ;; Other Settings
+  (setq chatwork-daily-room-id 173250735)
+)
+
 
 
 ;;

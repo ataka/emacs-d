@@ -323,6 +323,10 @@
   :ensure t
   :bind (("C-c k" . fcopy)))
 
+(leaf forge
+  :ensure t
+  :after magit)
+
 (leaf magit
   :ensure t
   :bind (("C-c v" . magit-status)))

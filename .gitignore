@@ -1,6 +1,7 @@
 auto-save-list
 bookmarks
 elpa
+forge-database.sqlite
 *~
 tcode/tc-record.txt
 tcode/tc-stat.txt

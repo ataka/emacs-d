@@ -1,8 +1,10 @@
+*~
 auto-save-list
 bookmarks
 elpa
+eshell
 forge-database.sqlite
-*~
+kkcrc
 tcode/tc-record.txt
 tcode/tc-stat.txt
 transient

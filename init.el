@@ -40,8 +40,8 @@
 (setq abbrev-file-name "~/.emacs.d/abbrev.defs")
 (quietly-read-abbrev-file)
 
-;; (define-abbrev nxml-mode-abbrev-table "4" "" 'nxml-skeleton-4)
-;; (define-abbrev nxml-mode-abbrev-table "5" "" 'nxml-skeleton-5)
+;; (define-abbrev nxml-mode-abbrev-table "4" "" 'nxml-skeleton-h4)
+;; (define-abbrev nxml-mode-abbrev-table "5" "" 'nxml-skeleton-h5)
 ;; (define-abbrev nxml-mode-abbrev-table "p" "" 'nxml-skeleton-pre)
 ;; (define-abbrev nxml-mode-abbrev-table "k" "" 'nxml-skeleton-kbd)
 ;; (define-abbrev nxml-mode-abbrev-table "s" "" 'nxml-skeleton-samp)

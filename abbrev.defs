@@ -20,8 +20,8 @@
 
 (define-abbrev-table 'nxml-mode-abbrev-table
   '(
-    ("4" "" nxml-skeleton-4 :count 0)
-    ("5" "" nxml-skeleton-5 :count 0)
+    ("4" "" nxml-skeleton-h4 :count 0)
+    ("5" "" nxml-skeleton-h5 :count 0)
     ("c" "" nxml-skeleton-code :count 0)
     ("k" "" nxml-skeleton-kbd :count 0)
     ("l" "" nxml-skeleton-li :count 2)

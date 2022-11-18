@@ -73,6 +73,24 @@
   > "<li>"_"</li>\n"
   "</ol>")
 
+(define-skeleton gmf-skeleton-task "task ticket" nil
+  "# 概要\n" _ "\n"
+  "# 対象箇所\n\n"
+  "# 作業内容\n\n"
+  "# Done定義\n"
+)
+
+(define-skeleton gmf-skeleton-bug "bug ticket" nil
+  "# 現象\n" _ "\n"
+  "# 再現手順\n\n"
+  "# 発生端末\n"
+  "- 端末名: \n"
+  "- OS: \n"
+  "- アプリバージョン: \n\n"
+  "# 対応方針\n\n"
+  "# Done定義\n\n"
+)
+
 
 ;;
 ;; packages in ~/project

@@ -359,6 +359,9 @@
   :ensure t
   :mode "\\.textile\\'")
 
+(leaf wgrep
+  :ensure t)
+
 (provide 'init)
 
 ;;; init.el ends here

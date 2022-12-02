@@ -7,7 +7,10 @@
 ;;
 (tool-bar-mode -1)
 (column-number-mode t)
+; バックアップ・ファイル `*~` を作らない
 (setq make-backup-files nil)
+; 自動保存ファイル `#filename#` を作らない
+(setq auto-save-default nil)
 
 ;; Column
 (setq-default tab-width 4)

@@ -358,6 +358,9 @@
   :init (projectile-mode +1)
   :bind (("C-c p" . projectile-command-map)))
 
+(leaf swift-mode
+  :ensure t)
+
 (leaf textile-mode
   :ensure t
   :mode "\\.textile\\'")

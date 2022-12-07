@@ -342,6 +342,7 @@
   :bind (("C-c k" . fcopy)))
 
 (leaf forge
+  :doc "Magit で Pull Request を扱う。利用前に M-x forge-pull が必要です。"
   :ensure t
   :after magit)
 

@@ -354,6 +354,12 @@
   :ensure t
   :mode "\\.md\\'")
 
+(leaf orderless
+  :ensure t
+  :custom ((completion-styles . '(orderless basic))
+           (completion-category-overrides . '((file (styles basic partial-completion)))))
+)
+
 (leaf projectile
   :ensure t
   :init (projectile-mode +1)

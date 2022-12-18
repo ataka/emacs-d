@@ -5,6 +5,7 @@ elpa
 eshell
 forge-database.sqlite
 kkcrc
+projectile-bookmarks.eld
 tcode/tc-record.txt
 tcode/tc-stat.txt
 transient

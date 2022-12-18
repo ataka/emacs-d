@@ -372,6 +372,10 @@
 (leaf swift-mode
   :ensure t)
 
+(leaf typescript-mode
+  :ensure t
+  :mode "\\.ts\\'")
+
 (leaf textile-mode
   :ensure t
   :mode "\\.textile\\'")

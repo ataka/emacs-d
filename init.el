@@ -305,6 +305,10 @@
 ;; Pre-installed Packages
 ;;
 
+(leaf eglot
+  :config
+  (add-hook 'ruby-mode-hook 'eglot-ensure))
+
 (leaf icomplete
   :config
   (fido-vertical-mode))

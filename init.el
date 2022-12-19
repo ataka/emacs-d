@@ -253,7 +253,7 @@
 
   ;; Chatwork Token
   (require 'auth-source)
-  (setq chatwork-token (funcall (plist-get (nth 0 (auth-source-search :machine "chatwork.com" :login "cw-ataka" :port "22")) :secret)))
+  (setq chatwork-token (funcall (plist-get (nth 0 (auth-source-search :machine "chatwork.com")) :secret)))
 )
 
 

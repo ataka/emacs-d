@@ -331,6 +331,14 @@
   )
 
 ;;
+;; Personal Packages
+;;
+(leaf scrapbox
+  :when (file-exists-p (concat (cdr (project-current)) "../scrapbox/scrapbox.el"))
+  :load-path `(,(concat (cdr (project-current)) "../scrapbox/"))
+)
+
+;;
 ;; Post-installed Packages
 ;;
 

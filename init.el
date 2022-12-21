@@ -304,6 +304,9 @@
 ;; Pre-installed Packages
 ;;
 
+(leaf ansi-color
+  :hook (compilation-filter . ansi-color-compilation-filter)) ; *Compilation* バッファーで ANSI Color に色を付ける。
+
 (leaf eglot
   :config
   (add-hook 'ruby-mode-hook 'eglot-ensure))

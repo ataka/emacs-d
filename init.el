@@ -330,6 +330,24 @@
     (call-interactively 'nxml-balanced-close-start-tag-inline))
   )
 
+(leaf whitestpace
+  ; 行頭のスペースだけ目立たせることは出来ない?
+  :custom ((whitespace-style . '(face
+                                 tabs
+                                 spaces ; 空白を表示する
+                                 trailing
+                                 ; lines  ; 一行が長すぎる時に警告を出さない
+                                 space-before-tab
+                                 newline
+                                 empty
+                                 space-after-tab
+                                 space-mark
+                                 tab-mark
+                                 ; newline-mark ; 改行マークを表示しない
+                                 missing-newline-at-eof
+                                 )
+)))
+
 ;;
 ;; Personal Packages
 ;;

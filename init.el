@@ -3,6 +3,13 @@
 ;; Git: 2021-12-28 (Tue)
 
 ;;
+;; Coding System
+;;
+(when (equal system-type 'darwin)
+  ; 念のため utf-8-hfs-unix になるのを抑止。
+  (set-file-name-coding-system 'utf-8-unix))
+
+;;
 ;; Edit Options
 ;;
 (tool-bar-mode -1)

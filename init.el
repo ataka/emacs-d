@@ -384,6 +384,12 @@
 ;; Post-installed Packages
 ;;
 
+(leaf blamer
+  :doc "Git Blame をカレントラインに表示する"
+  :ensure t
+  :custom ((blamer-max-commit-message-length . 80)) ; 30
+)
+
 (leaf clmemo
   :ensure t
   :bind (("C-x M" . clmemo))
@@ -429,7 +435,9 @@
   :bind (("C-c p" . projectile-command-map)))
 
 (leaf swift-mode
-  :ensure t)
+  :ensure t
+  :hook (swift-mode-hook . (lambda () (blamer-mode t)))
+)
 
 (leaf typescript-mode
   :ensure t

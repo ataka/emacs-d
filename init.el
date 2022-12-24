@@ -420,6 +420,7 @@
   :after magit)
 
 (leaf git-gutter
+  :doc "Git の変更差分を Fringe に表示する"
   :ensure t
   :custom-face
   (git-gutter:added    . '((t (:background "#50fa7b"))))

@@ -397,6 +397,9 @@
     :custom ((blgrep-buffer-name-alias-alist . '(("clmemo" . "~/Documents/cwbinder/cwmemo/clmemo.txt")))))
 )
 
+(leaf clojure-mode
+  :ensure t)
+
 (leaf fcopy
   :ensure t
   :bind (("C-c k" . fcopy)))

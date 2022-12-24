@@ -439,7 +439,7 @@
 
 (leaf orderless
   :ensure t
-  :custom ((completion-styles . '(orderless basic))
+  :custom ((completion-styles . '(substring orderless basic))
            (completion-category-overrides . '((file (styles basic partial-completion)))))
 )
 

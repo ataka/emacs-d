@@ -387,7 +387,9 @@
 (leaf blamer
   :doc "Git Blame をカレントラインに表示する"
   :ensure t
-  :custom ((blamer-max-commit-message-length . 80)) ; 30
+  :custom
+  (blamer-max-commit-message-length . 80) ; 30
+  (blamer-idle-time . 2.0)
   :config
   (global-blamer-mode 1)
 )

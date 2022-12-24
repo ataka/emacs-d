@@ -417,6 +417,16 @@
   :ensure t
   :after magit)
 
+(leaf git-gutter
+  :ensure t
+  :custom-face
+  (git-gutter:added    . '((t (:background "#50fa7b"))))
+  (git-gutter:deleted  . '((t (:background "#ff79c6"))))
+  (git-gutter:modified . '((t (:background "#f1fa8c"))))
+  :config
+  (global-git-gutter-mode 1)
+)
+
 (leaf magit
   :ensure t
   :bind (("C-c v" . magit-status)))

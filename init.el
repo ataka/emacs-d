@@ -449,6 +449,9 @@
   :init (projectile-mode +1)
   :bind (("C-c p" . projectile-command-map)))
 
+(leaf ripgrep
+  :ensure t)
+
 (leaf swift-mode
   :ensure t)
 

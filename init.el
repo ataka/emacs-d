@@ -384,6 +384,16 @@
 ;; Post-installed Packages
 ;;
 
+(leaf atomic-chrome
+  :doc "GhostText と併用してブラウザーのテキストエリアの編集を Emacs から行なう
+
+- ウェブブラウザー上で `Cmd + Shift + k` すると開始。
+- `C-c C-c`: 終了
+- `C-c C-s`: 送信"
+  :ensure t
+  :config
+  (atomic-chrome-start-server))
+
 (leaf blamer
   :doc "Git Blame をカレントラインに表示する"
   :ensure t
@@ -408,7 +418,9 @@
 )
 
 (leaf clojure-mode
-  :ensure t)
+  :ensure t
+  :hook (clojure-mode-hook . eglot-ensure)
+)
 
 (leaf fcopy
   :ensure t

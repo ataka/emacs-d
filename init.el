@@ -456,6 +456,10 @@
            (completion-category-overrides . '((file (styles basic partial-completion)))))
 )
 
+(leaf plantuml-mode
+  :ensure t
+  :custom ((plantuml-indent-level . 2)))
+
 (leaf projectile
   :ensure t
   :init (projectile-mode +1)

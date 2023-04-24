@@ -451,6 +451,9 @@
   :ensure t
   :mode "\\.md\\'")
 
+(leaf mermaid-mode
+  :ensure t)
+
 (leaf orderless
   :ensure t
   :custom ((completion-styles . '(substring orderless basic))

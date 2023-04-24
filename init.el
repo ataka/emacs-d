@@ -5,9 +5,10 @@
 ;;
 ;; Coding System
 ;;
-(when (equal system-type 'darwin)
-  ; 念のため utf-8-hfs-unix になるのを抑止。
-  (set-file-name-coding-system 'utf-8-unix))
+;; macOS では utf-8-hfs-unix になります。
+;; 明示的に止めたい場合は下記コードを復活させます。
+;; (when (equal system-type 'darwin)
+;;   (set-file-name-coding-system 'utf-8-unix))
 
 ;;
 ;; Edit Options

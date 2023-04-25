@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: jira-bug
+# key: tb
+# expand-env: ((yas-indent-line 'fixed))
+# --
+- # 現象
+	- $1
+- # 再現手順
+	- $2
+- # 発生端末
+	- 端末名: $3
+	- OS: $4
+	- アプリバージョン: $5
+- # 対応方針
+	- $6
+- # Done定義
+	- $0

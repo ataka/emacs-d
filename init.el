@@ -486,6 +486,17 @@
 (leaf wgrep
   :ensure t)
 
+(leaf yasnippet
+  :doc "スニペットを登録・入力する。
+
+- C-c & C-n (M-x yas-new-snippet) で登録
+- C-c & C-v (M-x yas-visit-snippet-file) で修正
+- M-x yas-insert-snippet で入力
+- TAB 文字をそのまま使う場合は `# expand-env: ((yas-indent-line 'fixed))` を入れる"
+  :ensure t
+  :config
+  (yas-global-mode 1))
+
 (provide 'init)
 
 ;;; init.el ends here

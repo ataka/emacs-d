@@ -318,9 +318,7 @@
 (leaf leaf
   :config
   (leaf leaf-tree
-    :ensure t
-    :custom ((imenu-list-size . 30)
-             (imenu-list-position . 'left))))
+    :ensure t))
 
 ;;
 ;; Pre-installed Packages
@@ -479,6 +477,12 @@
   :config
   (global-git-gutter-mode 1)
 )
+
+(leaf imenu-list
+  :require t
+  :custom ((imenu-list-size . 0.4)
+           (imenu-list-position . 'left)
+           (imenu-list-auto-resize . t)))
 
 (leaf magit
   :ensure t

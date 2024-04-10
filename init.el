@@ -396,13 +396,15 @@
                                  space-before-tab
                                  newline
                                  empty
-                                 space-after-tab
-                                 space-mark
+                                 space-after-tab ; tab-width 分のスペースがあったら警告を出す
+                                 ; space-mark ; 空白マークを表示しない
                                  tab-mark
                                  ; newline-mark ; 改行マークを表示しない
                                  missing-newline-at-eof
-                                 )
-)))
+                                 ))
+           (whitespace-space-regexp . "^\t*\\( +\\)")
+))
+
 
 ;;
 ;; Personal Packages

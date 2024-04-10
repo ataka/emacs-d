@@ -367,6 +367,10 @@
   :config
   (fido-vertical-mode))
 
+(leaf image
+  :custom
+  (image-auto-resize . 'fit-width))
+
 (leaf nxml
   :bind (("C-c C-e" . 'my-nxml-insert-tag)
          ("C-c C-p" . 'my-nxml-insert-paragraph))

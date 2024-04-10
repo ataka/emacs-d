@@ -251,7 +251,13 @@
 ;; Logseq
 ;;
 (when (file-exists-p "~/project/logseq/logseq.el")
-  (load "~/project/logseq/logseq.el"))
+  (load "~/project/logseq/logseq.el")
+
+  (add-hook 'logseq-mode-hook
+            (lambda ()
+              (whitespace-mode 1)
+              (outline-minor-mode 1)
+              (auto-revert-mode 1))))
 
 ;;
 ;; Chatwork

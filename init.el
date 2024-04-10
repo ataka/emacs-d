@@ -382,6 +382,10 @@
     (call-interactively 'nxml-balanced-close-start-tag-inline))
   )
 
+(leaf ox-md
+  :after org
+  :require t)
+
 (leaf whitestpace
   ; 行頭のスペースだけ目立たせることは出来ない?
   :custom ((whitespace-style . '(face

@@ -273,6 +273,11 @@
   (global-set-key (kbd "C-z M-v") 'control-chrome-scroll-up)
 )
 
+;;
+;; Sorted
+;;
+(when (file-exists-p "~/project/sorted/sorted.el")
+  (load "~/project/sorted/sorted.el"))
 
 
 ;;

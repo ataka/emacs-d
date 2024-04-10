@@ -487,13 +487,16 @@
 
 (leaf orderless
   :ensure t
-  :custom ((completion-styles . '(substring orderless basic))
+  :custom ((completion-styles . '(orderless basic))
            (completion-category-overrides . '((file (styles basic partial-completion)))))
 )
 
 (leaf plantuml-mode
   :ensure t
-  :custom ((plantuml-indent-level . 2)))
+  :custom ((plantuml-indent-level . 2)
+           (plantuml-executable-path . "/opt/homebrew/bin/plantuml")
+           (plantuml-default-exec-mode . 'executable)
+           (plantuml-output-type . "png")))
 
 (leaf projectile
   :ensure t

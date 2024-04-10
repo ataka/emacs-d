@@ -264,6 +264,15 @@
   (setq chatwork-token (funcall (plist-get (nth 0 (auth-source-search :machine "chatwork.com")) :secret)))
 )
 
+;;
+;; Control Chrome
+;;
+(when (file-exists-p "~/project/control-chrome/control-chrome.el")
+  (load "~/project/control-chrome/control-chrome.el")
+  (global-set-key (kbd "C-z C-v") 'control-chrome-scroll-down)
+  (global-set-key (kbd "C-z M-v") 'control-chrome-scroll-up)
+)
+
 
 
 ;;

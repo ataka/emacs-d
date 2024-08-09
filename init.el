@@ -497,7 +497,9 @@
 
 (leaf markdown-mode
   :ensure t
-  :mode "\\.md\\'")
+  :mode "\\.md\\'"
+  :custom ((markdown-fontify-code-blocks-natively . t)
+           (markdown-header-scaling . t)))
 
 (leaf mermaid-mode
   :ensure t)

@@ -461,6 +461,13 @@
   :hook (clojure-mode-hook . eglot-ensure)
 )
 
+(leaf corfu
+  :ensure t
+  :init (global-corfu-mode 1)
+  :custom ((corfu-auto . t)
+           (corfu-cycle . t)
+           (corfu-on-exact-match . nil)))
+
 (leaf fcopy
   :ensure t
   :bind (("C-c k" . fcopy)))
@@ -507,7 +514,14 @@
 (leaf orderless
   :ensure t
   :custom ((completion-styles . '(orderless basic))
-           (completion-category-overrides . '((file (styles basic partial-completion)))))
+           (completion-category-defaults . nil)
+           (completion-category-overrides . '((file (styles partial-completion)))))
+  :config
+  (setq completion-ignore-case t)
+  (with-eval-after-load 'corfu
+      (add-hook 'corfu-mode-hook
+                (lambda ()
+                  (setq-local orderless-matching-styles '(orderless-flex)))))
 )
 
 (leaf plantuml-mode

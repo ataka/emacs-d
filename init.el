@@ -579,7 +579,11 @@
  ;; If there is more than one, they won't work right.
  '(package-selected-packages '(blackout el-get hydra leaf-keywords leaf))
  '(safe-local-variable-values
-   '((eval load
+   '((etags-regen-ignores "test/manual/etags/")
+     (etags-regen-regexp-alist
+      (("c" "objc")
+       "/[ \11]*DEFVAR_[A-Z_ \11(]+\"\\([^\"]+\\)\"/\\1/" "/[ \11]*DEFVAR_[A-Z_ \11(]+\"[^\"]+\",[ \11]\\([A-Za-z0-9_]+\\)/\\1/"))
+     (eval load
            (expand-file-name "cw-report.el" "."))
      (eval
       (lambda nil

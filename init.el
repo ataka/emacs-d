@@ -368,10 +368,6 @@
   (add-to-list 'eglot-server-programs '(ruby-mode . ruby-server-program))
 )
 
-(leaf icomplete
-  :config
-  (fido-vertical-mode))
-
 (leaf image
   :custom
   (image-auto-resize . 'fit-width))
@@ -535,6 +531,11 @@
 (leaf textile-mode
   :ensure t
   :mode "\\.textile\\'")
+
+(leaf vertico
+  :ensure t
+  :init (vertico-mode 1)
+  :custom ((vertico-cycle . t)))
 
 (leaf wgrep
   :ensure t)

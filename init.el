@@ -39,6 +39,7 @@
 (define-key mode-specific-map "c" 'compile)
 (define-key mode-specific-map "f" 'find-dired)
 (define-key mode-specific-map "g" 'grep)
+(define-key mode-specific-map "i" 'imenu-list-smart-toggle)
 (define-key mode-specific-map "o" 'occur)
 (define-key mode-specific-map "r" 'revert-buffer)
 (define-key mode-specific-map "u" 'browse-url-at-point)

@@ -491,6 +491,10 @@
   :ensure t
   :bind (("C-c v" . magit-status)))
 
+(leaf marginalia
+  :ensure t
+  :init (marginalia-mode 1))
+
 (leaf markdown-mode
   :ensure t
   :mode "\\.md\\'"

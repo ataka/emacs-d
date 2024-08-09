@@ -487,9 +487,9 @@
 
 (leaf imenu-list
   :require t
-  :custom ((imenu-list-size . 0.4)
-           (imenu-list-position . 'left)
-           (imenu-list-auto-resize . t)))
+  :custom ((imenu-list-size . 0.3)
+           (imenu-list-position . 'right)
+           (imenu-list-auto-resize . nil)))
 
 (leaf magit
   :ensure t

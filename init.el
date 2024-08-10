@@ -15,9 +15,6 @@
 ;;
 (tool-bar-mode -1)
 (column-number-mode t)
-; スクロールを滑らかにする NEW in 29.1
-(when (fboundp 'pixel-scroll-precision-mode)
-  (pixel-scroll-precision-mode t))
 ; バックアップ・ファイル `*~` を作らない
 (setq make-backup-files nil)
 ; 自動保存ファイル `#filename#` を作らない
@@ -393,6 +390,13 @@
 (leaf ox-md
   :after org
   :require t)
+
+(leaf pixel-scroll
+  ;; スクロールを滑らかにする NEW in 29.1
+  :init
+  (when (fboundp 'pixel-scroll-precision-mode)
+    (pixel-scroll-precision-mode t))
+)
 
 (leaf whitestpace
   ; 行頭のスペースだけ目立たせることは出来ない?

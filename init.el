@@ -580,34 +580,28 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(package-selected-packages '(blackout el-get hydra leaf-keywords leaf))
+ '(package-selected-packages nil)
  '(safe-local-variable-values
    '((etags-regen-ignores "test/manual/etags/")
      (etags-regen-regexp-alist
-      (("c" "objc")
-       "/[ \11]*DEFVAR_[A-Z_ \11(]+\"\\([^\"]+\\)\"/\\1/" "/[ \11]*DEFVAR_[A-Z_ \11(]+\"[^\"]+\",[ \11]\\([A-Za-z0-9_]+\\)/\\1/"))
-     (eval load
-           (expand-file-name "cw-report.el" "."))
+      (("c" "objc") "/[ \11]*DEFVAR_[A-Z_ \11(]+\"\\([^\"]+\\)\"/\\1/"
+       "/[ \11]*DEFVAR_[A-Z_ \11(]+\"[^\"]+\",[ \11]\\([A-Za-z0-9_]+\\)/\\1/"))
+     (eval load (expand-file-name "cw-report.el" "."))
      (eval
       (lambda nil
         (when
-            (and
-             (not
-              (null buffer-file-name))
-             (string-match-p "\\.md\\'" buffer-file-name)
-             (not
-              (string= major-mode "logseq-mode")))
+            (and (not (null buffer-file-name))
+                 (string-match-p "\\.md\\'" buffer-file-name)
+                 (not (string= major-mode "logseq-mode")))
           (logseq-mode))))
-     (clmemo-mode . t)
-     (eval load
-           (expand-file-name "blog.el" ".")))))
+     (clmemo-mode . t) (eval load (expand-file-name "blog.el" ".")))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(git-gutter:added ((t (:background "#50fa7b"))) nil "Customized with leaf in `git-gutter' block at `/Users/cw-masayuki.ataka/.emacs.d/init.el'")
- '(git-gutter:deleted ((t (:background "#ff79c6"))) nil "Customized with leaf in `git-gutter' block at `/Users/cw-masayuki.ataka/.emacs.d/init.el'")
- '(git-gutter:modified ((t (:background "#f1fa8c"))) nil "Customized with leaf in `git-gutter' block at `/Users/cw-masayuki.ataka/.emacs.d/init.el'"))
+ '(git-gutter:added ((t (:background "#50fa7b"))) nil "Customized with leaf in `git-gutter' block at `/Users/ataka/.emacs.d/init.el'")
+ '(git-gutter:deleted ((t (:background "#ff79c6"))) nil "Customized with leaf in `git-gutter' block at `/Users/ataka/.emacs.d/init.el'")
+ '(git-gutter:modified ((t (:background "#f1fa8c"))) nil "Customized with leaf in `git-gutter' block at `/Users/ataka/.emacs.d/init.el'"))
 (put 'narrow-to-region 'disabled nil)
 (put 'set-goal-column 'disabled nil)

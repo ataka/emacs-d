@@ -251,10 +251,16 @@
 ;;
 ;; Logseq
 ;;
-(when (file-exists-p "~/project/logseq/logseq.el")
-  (load "~/project/logseq/logseq.el")
+(when (file-exists-p "~/project/logseq/logseq-markdown.el")
+  (load "~/project/logseq/logseq-markdown.el")
 
-  (add-hook 'logseq-mode-hook
+  (setq logseq-current-graph (expand-file-name "main" logseq-directory))
+
+  ;; Logseq Token
+  (require 'auth-source)
+  (setq logseq-token (funcall (plist-get (nth 0 (auth-source-search :machine "logseq.com")) :secret)))
+
+  (add-hook 'logseq-markdown-mode-hook
             (lambda ()
               (whitespace-mode 1)
               (outline-minor-mode 1)
@@ -596,8 +602,8 @@
         (when
             (and (not (null buffer-file-name))
                  (string-match-p "\\.md\\'" buffer-file-name)
-                 (not (string= major-mode "logseq-mode")))
-          (logseq-mode))))
+                 (not (string= major-mode "logseq-markdown-mode")))
+          (logseq-markdown-mode))))
      (clmemo-mode . t) (eval load (expand-file-name "blog.el" ".")))))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.

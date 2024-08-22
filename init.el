@@ -264,7 +264,12 @@
             (lambda ()
               (whitespace-mode 1)
               (outline-minor-mode 1)
-              (auto-revert-mode 1))))
+              (auto-revert-mode 1)
+              (setq markdown-hide-urls t) ; C-c C-x C-l for markdown-toggle-url-hiding
+              (setq markdown-regex-wiki-link "\\(?:^\\|[^\\]\\)\\(?1:\\(?2:\\[\\[\\)\\(?3:[^]|]+\\)\\(?:\\(?4:|\\)\\(?5:[^]]+\\)\\)?\\(?6:\\]\\]\\)\\)")
+;              (setq markdown-regex-wiki-link
+;                    "\\(?:^\\|[^\\]\\)\\(?1:\\(?2:\\[\\[\\)\\(?3:\\(?:[^\n|]|\\[[^]|]+\\]\\)+\\)\\(?:\\(?4:|\\)\\(?5:[^]]+\\)\\)?\\(?6:\\]\\]\\)\\)")
+              )))
 
 ;;
 ;; Chatwork

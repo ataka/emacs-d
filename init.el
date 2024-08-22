@@ -258,7 +258,7 @@
 
   ;; Logseq Token
   (require 'auth-source)
-  (setq logseq-token (funcall (plist-get (nth 0 (auth-source-search :machine "logseq.com")) :secret)))
+  (setq logseq-token (auth-source-pick-first-password :host "logseq.com"))
 
   (add-hook 'logseq-markdown-mode-hook
             (lambda ()
@@ -274,7 +274,7 @@
 
   ;; Chatwork Token
   (require 'auth-source)
-  (setq chatwork-token (funcall (plist-get (nth 0 (auth-source-search :machine "chatwork.com")) :secret)))
+  (setq chatwork-token (auth-source-pick-first-password :host "chatwork.com"))
 )
 
 ;;

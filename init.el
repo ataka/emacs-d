@@ -361,12 +361,14 @@
 (leaf eglot
   :config
   ;; Bash
+  ;;
   ;; $ brew install bash-language-server
-;  (add-to-list 'eglot-server-programs '((sh-mode bash-ts-mode) . ("bash-language-server" "start")))
   (add-hook 'sh-mode-hook 'eglot-ensure)
   (add-hook 'bash-ts-mode-hook 'eglot-ensure)
 
   ;; Ruby
+  ;;
+  ;; $ gem install solargraph
   (add-hook 'ruby-mode-hook 'eglot-ensure)
 
   ;; TypeScript

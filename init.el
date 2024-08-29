@@ -481,10 +481,13 @@
 
 (leaf corfu
   :ensure t
-  :init (global-corfu-mode 1)
+  :init
+  (global-corfu-mode 1)
+  (corfu-popupinfo-mode 1)              ; 補完入力に対して補助ドキュメントをポップアップ表示する
   :custom ((corfu-auto . t)
            (corfu-cycle . t)
-           (corfu-on-exact-match . nil)))
+           (corfu-on-exact-match . nil)
+           (corfu-popupinfo-delay . '(1.0 . 0.5))))
 
 (leaf fcopy
   :ensure t

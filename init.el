@@ -590,6 +590,43 @@
   :config
   (yas-global-mode 1))
 
+;;
+;; Tree-Sitter settings
+;;
+
+(leaf treesit
+  :config
+  (setq treesit-font-lock-level 4)
+
+  ;; see https://www.masteringemacs.org/article/how-to-get-started-tree-sitter
+  ;; 文法定義ファイルのインストールは M-x treesit-install-language-grammer
+  (setq treesit-language-source-alist
+        '(; tree-sitter official
+          (bash "https://github.com/tree-sitter/tree-sitter-bash")
+          (json "https://github.com/tree-sitter/tree-sitter-json")
+          (ruby "https://github.com/tree-sitter/tree-sitter-ruby")
+          ; user based
+        ))
+
+  ;;
+  ;; Remap major mode
+
+  ;; Bash
+  (when (treesit-language-available-p 'bash)
+    (setq major-mode-remap-alist (cons '(sh-mode . bash-ts-mode) major-mode-remap-alist))
+    (setq sh-basic-offset 2))
+
+  ;; JSON
+  (when (treesit-language-available-p 'json)
+    (setq major-mode-remap-alist (cons '(json-mode . json-ts-mode) major-mode-remap-alist))
+    )
+
+  ;; Ruby
+  (when (treesit-language-available-p 'ruby)
+    (setq major-mode-remap-alist (cons '(ruby-mode . ruby-ts-mode) major-mode-remap-alist))
+    )
+  )
+
 (provide 'init)
 
 ;;; init.el ends here

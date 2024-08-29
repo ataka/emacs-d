@@ -372,6 +372,8 @@
   (add-hook 'ruby-mode-hook 'eglot-ensure)
 
   ;; TypeScript
+  ;;
+  ;; $ npm install -g typescript-language-server typescript
   (add-hook 'typescript-mode-hook 'eglot-ensure)
 )
 

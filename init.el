@@ -367,22 +367,10 @@
   (add-hook 'bash-ts-mode-hook 'eglot-ensure)
 
   ;; Ruby
-  (defun vendor-exec-p ()
-    (let ((exec (vendor-exec)))
-      (file-exists-p exec)))
-  (defun vendor-exec ()
-    (let ((p-root (cdr (project-current)))
-          (ruby-version "3.1.0"))
-      (concat p-root "vendor/bundle/ruby/" ruby-version "/bin/" "solargraph")))
-  (defun ruby-server-program (_)
-    (cond ((vendor-exec-p) (list (vendor-exec) "socket" "--port" :autoport))
-          (t               '("solargraph" "socket" "--port" :autoport))))
   (add-hook 'ruby-mode-hook 'eglot-ensure)
 
   ;; TypeScript
   (add-hook 'typescript-mode-hook 'eglot-ensure)
-  :defer-config
-  (add-to-list 'eglot-server-programs '(ruby-mode . ruby-server-program))
 )
 
 (leaf image

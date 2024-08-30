@@ -249,29 +249,6 @@
 (require 'tc-setup)
 
 ;;
-;; Logseq
-;;
-(when (file-exists-p "~/project/logseq/logseq-markdown.el")
-  (load "~/project/logseq/logseq-markdown.el")
-
-  (setq logseq-current-graph (expand-file-name "main" logseq-directory))
-
-  ;; Logseq Token
-  (require 'auth-source)
-  (setq logseq-token (auth-source-pick-first-password :host "logseq.com"))
-
-  (add-hook 'logseq-markdown-mode-hook
-            (lambda ()
-              (whitespace-mode 1)
-              (outline-minor-mode 1)
-              (auto-revert-mode 1)
-              (setq markdown-hide-urls t) ; C-c C-x C-l for markdown-toggle-url-hiding
-              (setq markdown-regex-wiki-link "\\(?:^\\|[^\\]\\)\\(?1:\\(?2:\\[\\[\\)\\(?3:[^]|]+\\)\\(?:\\(?4:|\\)\\(?5:[^]]+\\)\\)?\\(?6:\\]\\]\\)\\)")
-;              (setq markdown-regex-wiki-link
-;                    "\\(?:^\\|[^\\]\\)\\(?1:\\(?2:\\[\\[\\)\\(?3:\\(?:[^\n|]|\\[[^]|]+\\]\\)+\\)\\(?:\\(?4:|\\)\\(?5:[^]]+\\)\\)?\\(?6:\\]\\]\\)\\)")
-              )))
-
-;;
 ;; Chatwork
 ;;
 (when (file-exists-p "~/project/chatwork/chatwork.el")
@@ -625,6 +602,32 @@
     )
   )
 
+;;
+;; Logseq
+;;
+(when (file-exists-p "~/project/logseq/logseq-markdown.el")
+  (require 'markdown-mode)
+  (load "~/project/logseq/logseq-markdown.el")
+
+  (setq logseq-current-graph (expand-file-name "main" logseq-directory))
+
+  ;; Logseq Token
+  (require 'auth-source)
+  (setq logseq-token (auth-source-pick-first-password :host "logseq.com"))
+
+  (add-hook 'logseq-markdown-mode-hook
+            (lambda ()
+              (whitespace-mode 1)
+              (outline-minor-mode 1)
+              (auto-revert-mode 1)
+              (setq markdown-header-scaling t)
+              (setq markdown-fontify-code-blocks-natively t)
+              (setq markdown-hide-urls t) ; C-c C-x C-l for markdown-toggle-url-hiding
+              (setq markdown-regex-wiki-link "\\(?:^\\|[^\\]\\)\\(?1:\\(?2:\\[\\[\\)\\(?3:[^]|]+\\)\\(?:\\(?4:|\\)\\(?5:[^]]+\\)\\)?\\(?6:\\]\\]\\)\\)")
+;              (setq markdown-regex-wiki-link
+;                    "\\(?:^\\|[^\\]\\)\\(?1:\\(?2:\\[\\[\\)\\(?3:\\(?:[^\n|]|\\[[^]|]+\\]\\)+\\)\\(?:\\(?4:|\\)\\(?5:[^]]+\\)\\)?\\(?6:\\]\\]\\)\\)")
+              )))
+
 (provide 'init)
 
 ;;; init.el ends here
@@ -633,7 +636,15 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(package-selected-packages nil)
+ '(package-selected-packages
+   '(atomic-chrome blackout blamer clmemo clojure-mode corfu el-get fcopy
+                   forge git-gutter hydra leaf-keywords leaf-tree
+                   marginalia markdown-mode mermaid-mode orderless
+                   plantuml-mode projectile ripgrep swift-mode
+                   textile-mode typescript-mode vertico wgrep
+                   yasnippet))
+ '(safe-local-variable-directories
+   '("/Users/ataka/Library/Mobile Documents/iCloud~com~logseq~logseq/Documents/"))
  '(safe-local-variable-values
    '((etags-regen-ignores "test/manual/etags/")
      (etags-regen-regexp-alist

@@ -523,7 +523,7 @@
 
 (leaf markdown-mode
   :ensure t
-  :mode "\\.md\\'"
+  :mode ("\\.md\\'" . gfm-mode)
   :custom ((markdown-fontify-code-blocks-natively . t)
            (markdown-header-scaling . t)))
 

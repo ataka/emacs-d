@@ -251,9 +251,11 @@
 ;;
 ;; Chatwork
 ;;
-(when (file-exists-p "~/project/chatwork/chatwork.el")
-  (load "~/project/chatwork/chatwork.el")
-
+(leaf chatwork
+  :when (file-exists-p "~/project/chatwork")
+  :load-path "~/project/chatwork"
+  :commands chatwork
+  :config
   ;; Chatwork Token
   (require 'auth-source)
   (setq chatwork-token (auth-source-pick-first-password :host "chatwork.com"))

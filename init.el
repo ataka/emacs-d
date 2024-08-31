@@ -269,6 +269,31 @@
 )
 
 ;;
+;; Logseq
+;;
+(leaf logseq-markdown
+  :when (file-exists-p "~/project/logseq")
+  :load-path "~/project/logseq"
+  :after markdown
+  :commands logseq-markdown-mode
+  :config
+  (setq logseq-current-graph (expand-file-name "main" logseq-directory))
+
+  ;; Logseq Token
+  (require 'auth-source)
+  (setq logseq-token (auth-source-pick-first-password :host "logseq.com"))
+
+  (add-hook 'logseq-markdown-mode-hook
+            (lambda ()
+              (whitespace-mode 1)
+              (outline-minor-mode 1)
+              (auto-revert-mode 1)
+              (setq markdown-header-scaling t)
+              (setq markdown-fontify-code-blocks-natively t)
+              (setq markdown-hide-urls t) ; C-c C-x C-l for markdown-toggle-url-hiding
+              )))
+
+;;
 ;; Sorted
 ;;
 (when (file-exists-p "~/project/sorted/sorted.el")
@@ -601,32 +626,6 @@
     (setq major-mode-remap-alist (cons '(ruby-mode . ruby-ts-mode) major-mode-remap-alist))
     )
   )
-
-;;
-;; Logseq
-;;
-(when (file-exists-p "~/project/logseq/logseq-markdown.el")
-  (require 'markdown-mode)
-  (load "~/project/logseq/logseq-markdown.el")
-
-  (setq logseq-current-graph (expand-file-name "main" logseq-directory))
-
-  ;; Logseq Token
-  (require 'auth-source)
-  (setq logseq-token (auth-source-pick-first-password :host "logseq.com"))
-
-  (add-hook 'logseq-markdown-mode-hook
-            (lambda ()
-              (whitespace-mode 1)
-              (outline-minor-mode 1)
-              (auto-revert-mode 1)
-              (setq markdown-header-scaling t)
-              (setq markdown-fontify-code-blocks-natively t)
-              (setq markdown-hide-urls t) ; C-c C-x C-l for markdown-toggle-url-hiding
-              (setq markdown-regex-wiki-link "\\(?:^\\|[^\\]\\)\\(?1:\\(?2:\\[\\[\\)\\(?3:[^]|]+\\)\\(?:\\(?4:|\\)\\(?5:[^]]+\\)\\)?\\(?6:\\]\\]\\)\\)")
-;              (setq markdown-regex-wiki-link
-;                    "\\(?:^\\|[^\\]\\)\\(?1:\\(?2:\\[\\[\\)\\(?3:\\(?:[^\n|]|\\[[^]|]+\\]\\)+\\)\\(?:\\(?4:|\\)\\(?5:[^]]+\\)\\)?\\(?6:\\]\\]\\)\\)")
-              )))
 
 (provide 'init)
 

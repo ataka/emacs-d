@@ -271,31 +271,6 @@
 )
 
 ;;
-;; Logseq
-;;
-(leaf logseq-markdown
-  :when (file-exists-p "~/project/logseq")
-  :load-path "~/project/logseq"
-  :after markdown
-  :commands logseq-markdown-mode
-  :config
-  (setq logseq-current-graph (expand-file-name "main" logseq-directory))
-
-  ;; Logseq Token
-  (require 'auth-source)
-  (setq logseq-token (auth-source-pick-first-password :host "logseq.com"))
-
-  (add-hook 'logseq-markdown-mode-hook
-            (lambda ()
-              (whitespace-mode 1)
-              (outline-minor-mode 1)
-              (auto-revert-mode 1)
-              (setq markdown-header-scaling t)
-              (setq markdown-fontify-code-blocks-natively t)
-              (setq markdown-hide-urls t) ; C-c C-x C-l for markdown-toggle-url-hiding
-              )))
-
-;;
 ;; Sorted
 ;;
 (when (file-exists-p "~/project/sorted/sorted.el")
@@ -434,6 +409,29 @@
 ;;
 ;; Personal Packages
 ;;
+(leaf logseq
+  :when (file-exists-p "~/project/logseq")
+  :load-path `,(expand-file-name "logseq" "~/project")
+  :commands logseq-markdown-mode
+  :config
+
+  ;; Logseq Token
+  (require 'auth-source)
+  (setq logseq-token (auth-source-pick-first-password :host "logseq.com"))
+
+  (setq logseq-current-graph (expand-file-name "chatwork" logseq-directory))
+
+  (add-hook 'logseq-markdown-mode-hook
+            (lambda ()
+              (whitespace-mode 1)
+              (outline-minor-mode 1)
+              (auto-revert-mode 1)
+              (setq markdown-header-scaling t)
+              (setq markdown-fontify-code-blocks-natively t)
+              (setq markdown-hide-urls t) ; C-c C-x C-l for markdown-toggle-url-hiding
+              ))
+)
+
 (leaf scrapbox
   :when (file-exists-p (concat (cdr (project-current)) "../scrapbox/scrapbox.el"))
   :load-path `(,(concat (cdr (project-current)) "../scrapbox/"))

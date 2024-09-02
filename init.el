@@ -254,7 +254,7 @@
 (leaf chatwork
   :when (file-exists-p "~/project/chatwork")
   :load-path "~/project/chatwork"
-  :commands chatwork
+  :commands chatwork chatwork-send-message-in-region
   :config
   ;; Chatwork Token
   (require 'auth-source)

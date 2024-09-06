@@ -510,7 +510,7 @@
 )
 
 (leaf imenu-list
-  :require t
+  :ensure t
   :custom ((imenu-list-size . 0.3)
            (imenu-list-position . 'right)
            (imenu-list-auto-resize . nil)))

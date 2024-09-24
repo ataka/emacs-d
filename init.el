@@ -254,7 +254,7 @@
 (leaf chatwork
   :when (file-exists-p "~/project/chatwork")
   :load-path "~/project/chatwork"
-  :commands chatwork chatwork-send-message-in-region
+  :commands chatwork chatwork-send-message-in-region chatwork-mode
   :config
   ;; Chatwork Token
   (require 'auth-source)
@@ -445,11 +445,13 @@
   :doc "GhostText と併用してブラウザーのテキストエリアの編集を Emacs から行なう
 
 - ウェブブラウザー上で `Cmd + Shift + k` すると開始。
-- `C-c C-c`: 終了
-- `C-c C-s`: 送信"
+- `C-c C-c`: 終了"
   :ensure t
   :config
-  (atomic-chrome-start-server))
+  (atomic-chrome-start-server)
+  :custom
+  (atomic-chrome-url-major-mode-alist . '(("github\\.com" . gfm-mode)
+                                          ("chatwork\\.com" . chatwork-mode))))
 
 (leaf blamer
   :doc "Git Blame をカレントラインに表示する"

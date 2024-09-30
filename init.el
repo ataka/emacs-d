@@ -641,6 +641,15 @@
     )
   )
 
+;;
+;; Font Settings
+;;
+;; UDEV Gothic NFLG 2.0 is available at https://github.com/yuru7/udev-gothic
+;; Download UDEVGothic_NF_v2.0.0.zip and unzip, then double-click to install.
+(set-face-attribute 'default nil :family "UDEV Gothic NFLG" :height 120)
+(set-fontset-font t 'japanese-jisx0213.2004-1 (font-spec :family "UDEV Gothic NFLG"))
+;;(setq use-default-font-for-symbols nil) ; 必要ない?
+
 (provide 'init)
 
 ;;; init.el ends here

@@ -376,6 +376,10 @@
     (call-interactively 'nxml-balanced-close-start-tag-inline))
   )
 
+(leaf outline
+  :custom
+  (outline-minor-mode-cycle . t))
+
 (leaf ox-md
   :after org
   :require t)

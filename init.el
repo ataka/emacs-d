@@ -672,6 +672,13 @@
   (global-ligature-mode t)
 )
 
+;; (nerd-icons-install-fonts) を1度だけ実行する
+(leaf nerd-icons
+  :doc "Nerd Fonds の表示に対応する"
+  :ensure t)
+;  :custom
+;  (nerd-icons-font-family . "UDEV Gothic NFLG"))
+
 (provide 'init)
 
 ;;; init.el ends here

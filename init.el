@@ -428,7 +428,8 @@
 
   (add-hook 'logseq-markdown-mode-hook
             (lambda ()
-              (whitespace-mode 1)
+              ;; (whitespace-mode 1)
+              (indent-bars-mode 1)
               (outline-minor-mode 1)
               (auto-revert-mode 1)
               (setq markdown-header-scaling t)
@@ -524,6 +525,9 @@
   :custom ((imenu-list-size . 0.3)
            (imenu-list-position . 'right)
            (imenu-list-auto-resize . nil)))
+
+(leaf indent-bars
+  :ensure t)
 
 (leaf magit
   :ensure t

@@ -492,6 +492,9 @@
            (corfu-on-exact-match . nil)
            (corfu-popupinfo-delay . '(1.0 . 0.5))))
 
+(leaf edit-indirect
+  :ensure t)
+
 (leaf fcopy
   :ensure t
   :bind (("C-c k" . fcopy)))

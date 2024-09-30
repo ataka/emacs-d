@@ -546,6 +546,12 @@
 (leaf mermaid-mode
   :ensure t)
 
+(leaf nerd-icons-corfu
+  :ensure t
+  :after corfu
+  :config
+  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
+
 (leaf orderless
   :ensure t
   :custom ((completion-styles . '(orderless basic))

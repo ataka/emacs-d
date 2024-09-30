@@ -559,6 +559,11 @@
   (nerd-icons-completion-mode)
   (add-hook 'marginalia-mode-hook #'nerd-icons-completion-marginalia-setup))
 
+(leaf nerd-icons-dired
+  :ensure t
+  :config
+  (add-hook 'dired-mode-hook #'nerd-icons-dired-mode))
+
 (leaf orderless
   :ensure t
   :custom ((completion-styles . '(orderless basic))

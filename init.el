@@ -349,6 +349,7 @@
   ;;
   ;; $ gem install solargraph
   (add-hook 'ruby-mode-hook 'eglot-ensure)
+  (add-hook 'ruby-ts-mode-hook 'eglot-ensure)
 
   ;; TypeScript
   ;;

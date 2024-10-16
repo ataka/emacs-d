@@ -544,6 +544,11 @@
            (markdown-header-scaling . t)))
 
 (leaf mermaid-mode
+  :doc "mmdc コマンドをインストールするために
+
+  npm install -g @mermaid-js/mermaid-cli
+
+  brew の提供は no longer supported"
   :ensure t)
 
 (leaf nerd-icons-corfu

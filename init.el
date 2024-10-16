@@ -376,6 +376,12 @@
     (call-interactively 'nxml-balanced-close-start-tag-inline))
   )
 
+(leaf org
+  :custom
+  (org-babel-do-load-languages . '((emacs-lisp . t)
+                                   (shell . t)))
+)
+
 (leaf outline
   :custom
   (outline-minor-mode-cycle . t))

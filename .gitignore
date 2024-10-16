@@ -1,6 +1,7 @@
 *~
 auto-save-list
 bookmarks
+custom.el
 elpa
 eshell
 forge-database.sqlite

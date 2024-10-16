@@ -337,6 +337,12 @@
   (define-key calendar-mode-map (kbd "RET") 'calendar-insert-date)
 )
 
+(leaf cus-edit
+  :custom
+  `(custom-file . ,(expand-file-name "custom.el" user-emacs-directory))
+  :config
+  (load custom-file))
+
 (leaf eglot
   :config
   ;; Bash
@@ -727,41 +733,3 @@
 (provide 'init)
 
 ;;; init.el ends here
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-selected-packages
-   '(atomic-chrome blackout blamer clmemo clojure-mode corfu el-get fcopy
-                   forge git-gutter hydra leaf-keywords leaf-tree
-                   marginalia markdown-mode mermaid-mode orderless
-                   plantuml-mode projectile ripgrep swift-mode
-                   textile-mode typescript-mode vertico wgrep
-                   yasnippet))
- '(safe-local-variable-directories
-   '("/Users/ataka/Library/Mobile Documents/iCloud~com~logseq~logseq/Documents/"))
- '(safe-local-variable-values
-   '((etags-regen-ignores "test/manual/etags/")
-     (etags-regen-regexp-alist
-      (("c" "objc") "/[ \11]*DEFVAR_[A-Z_ \11(]+\"\\([^\"]+\\)\"/\\1/"
-       "/[ \11]*DEFVAR_[A-Z_ \11(]+\"[^\"]+\",[ \11]\\([A-Za-z0-9_]+\\)/\\1/"))
-     (eval load (expand-file-name "cw-report.el" "."))
-     (eval
-      (lambda nil
-        (when
-            (and (not (null buffer-file-name))
-                 (string-match-p "\\.md\\'" buffer-file-name)
-                 (not (string= major-mode "logseq-markdown-mode")))
-          (logseq-markdown-mode))))
-     (clmemo-mode . t) (eval load (expand-file-name "blog.el" ".")))))
-(custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(git-gutter:added ((t (:background "#50fa7b"))) nil "Customized with leaf in `git-gutter' block at `/Users/ataka/.emacs.d/init.el'")
- '(git-gutter:deleted ((t (:background "#ff79c6"))) nil "Customized with leaf in `git-gutter' block at `/Users/ataka/.emacs.d/init.el'")
- '(git-gutter:modified ((t (:background "#f1fa8c"))) nil "Customized with leaf in `git-gutter' block at `/Users/ataka/.emacs.d/init.el'"))
-(put 'narrow-to-region 'disabled nil)
-(put 'set-goal-column 'disabled nil)

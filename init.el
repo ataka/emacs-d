@@ -426,6 +426,15 @@
 
   (setq logseq-current-graph (expand-file-name "chatwork" logseq-directory))
 
+  ;; Font setting
+  (set-face-attribute 'markdown-header-face nil
+                      :inherit font-lock-function-name-face
+                      :font "fontset-my_header"
+                      :fontset "fontset-my_header"
+                      :weight 'bold)
+  (set-face-attribute 'markdown-link-face nil
+                      :underline nil)
+
   (add-hook 'logseq-markdown-mode-hook
             (lambda ()
               ;; (whitespace-mode 1)
@@ -667,11 +676,18 @@
 ;;
 ;; Font Settings
 ;;
+(setq use-default-font-for-symbols nil)
+
 ;; UDEV Gothic NFLG 2.0 is available at https://github.com/yuru7/udev-gothic
-;; Download UDEVGothic_NF_v2.0.0.zip and unzip, then double-click to install.
 (set-face-attribute 'default nil :family "UDEV Gothic NFLG" :height 120)
-(set-fontset-font t 'japanese-jisx0213.2004-1 (font-spec :family "UDEV Gothic NFLG"))
-;;(setq use-default-font-for-symbols nil) ; 必要ない?
+;(set-fontset-font t 'unicode (font-spec :family "UDEV Gothic NFLG") nil 'append)
+
+;; BIZ UDGothic is installed to macOS by default
+(set-face-attribute 'fixed-pitch nil :family "BIZ UDGothic" :height 120)
+
+;; Victor Mono is available at https://rubjo.github.io/victor-mono/
+(create-fontset-from-ascii-font "Victor Mono" nil "my_header")
+(set-fontset-font "fontset-my_header" 'unicode "Hiragino Maru Gothic ProN" nil 'append)
 
 (leaf ligature
   :doc "リガチャを実現させる"

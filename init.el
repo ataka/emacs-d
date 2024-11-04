@@ -432,9 +432,11 @@
 (leaf plantuml-mode
   :ensure t
   :custom ((plantuml-indent-level . 2)
+           (plantuml-executable-args . '("-headless" "-Pteoz=true"))
            (plantuml-executable-path . "/opt/homebrew/bin/plantuml")
            (plantuml-default-exec-mode . 'executable)
-           (plantuml-output-type . "png")))
+           (plantuml-output-type . "png"))
+)
 
 (leaf projectile
   :ensure t

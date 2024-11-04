@@ -341,6 +341,12 @@
   :hook (clojure-mode-hook . eglot-ensure)
 )
 
+(leaf consult
+  :ensure t
+  :bind
+  ("C-c b" . consult-buffer)
+)
+
 (leaf corfu
   :ensure t
   :init

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: rakefile-plantuml
+# key: rplantuml
+# --
+PLANTUML = "/opt/homebrew/bin/plantuml"
+
+rule '.png' => '.plantuml' do |t|
+  sh "#{PLANTUML} -Pteoz=true #{t.source}"
+end

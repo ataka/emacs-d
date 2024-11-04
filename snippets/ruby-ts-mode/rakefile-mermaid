@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: rakefile-mermaid
+# key: rmermaid
+# --
+rule '.png' => '.mmdc' do |t|
+  sh "mmdc -i #{t.source} -o #{t.name}"
+end

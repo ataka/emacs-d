@@ -191,7 +191,9 @@
 
 (leaf image
   :custom
-  (image-auto-resize . 'fit-width))
+  ;;  (image-auto-resize . 'fit-width)
+  (image-auto-resize . t)
+)
 
 (leaf nxml
   :bind (("C-c C-e" . 'my-nxml-insert-tag)

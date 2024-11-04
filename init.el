@@ -697,6 +697,8 @@
 ;; BIZ UDGothic is installed to macOS by default
 (set-face-attribute 'fixed-pitch nil :family "BIZ UDGothic")
 
+;; BIZ UDPGothic is available at https://fonts.google.com/specimen/BIZ+UDPGothic
+(set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
 
 ;; Victor Mono is available at https://rubjo.github.io/victor-mono/
 (create-fontset-from-ascii-font "Victor Mono" nil "my_header")

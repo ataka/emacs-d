@@ -695,7 +695,8 @@
 ;(set-fontset-font t 'unicode (font-spec :family "UDEV Gothic NFLG") nil 'append)
 
 ;; BIZ UDGothic is installed to macOS by default
-(set-face-attribute 'fixed-pitch nil :family "BIZ UDGothic" :height 120)
+(set-face-attribute 'fixed-pitch nil :family "BIZ UDGothic")
+
 
 ;; Victor Mono is available at https://rubjo.github.io/victor-mono/
 (create-fontset-from-ascii-font "Victor Mono" nil "my_header")

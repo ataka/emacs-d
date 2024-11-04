@@ -493,12 +493,15 @@
 
   ;; see https://www.masteringemacs.org/article/how-to-get-started-tree-sitter
   ;; 文法定義ファイルのインストールは M-x treesit-install-language-grammer
+  ;; list available at https://github.com/tree-sitter/tree-sitter/wiki/List-of-parsers
   (setq treesit-language-source-alist
-        '(; tree-sitter official
+        '(;; tree-sitter official
           (bash "https://github.com/tree-sitter/tree-sitter-bash")
           (json "https://github.com/tree-sitter/tree-sitter-json")
           (ruby "https://github.com/tree-sitter/tree-sitter-ruby")
-          ; user based
+          ;; user based
+          (mermaid "https://github.com/monaqa/tree-sitter-mermaid")
+          (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml")
         ))
 
   ;;

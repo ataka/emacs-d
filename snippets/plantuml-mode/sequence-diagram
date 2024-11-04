@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: sequence-diagram
+# key: ps
+# --
+' -> 同期
+' ->> 非同期
+' --> 生成
+
+' ++ activate
+' -- deactivate
+' ** create instance
+' !! destroy instance
+
+@startuml
+title "$0"
+
+skinparam style strictuml
+autoactivate on
+
+participant "Display Name" as name
+alice -> bob : メッセージ
+return : リターンメッセージ
+parent --> child ** : create
+
+@enduml

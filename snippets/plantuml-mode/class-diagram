@@ -1,0 +1,14 @@
+# key: pc
+# name: class-diagram
+# --
+' - private
+' # protected (file private)
+' ~ package private (internal)
+' + public
+
+' class StructName << (S,#FF7700) >>
+
+@startuml
+title "$0"
+
+@enduml

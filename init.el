@@ -231,6 +231,11 @@
     (pixel-scroll-precision-mode t))
 )
 
+(leaf window
+  :custom
+  ;; ウィンドウが左右分割されるのを抑制する NEW in 23.1
+  (split-width-threshold . nil))
+
 (leaf whitestpace
   ; 行頭のスペースだけ目立たせることは出来ない?
   :custom ((whitespace-style . '(face

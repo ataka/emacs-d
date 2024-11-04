@@ -701,6 +701,7 @@
 (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
 
 ;; Victor Mono is available at https://rubjo.github.io/victor-mono/
+;; Hiragino Maru Gothic ProN is installed to macOS by default
 (create-fontset-from-ascii-font "Victor Mono" nil "my_header")
 (set-fontset-font "fontset-my_header" 'unicode "Hiragino Maru Gothic ProN" nil 'append)
 
@@ -732,6 +733,13 @@
   :ensure t)
 ;  :custom
 ;  (nerd-icons-font-family . "UDEV Gothic NFLG"))
+
+;; (nerd-icons-insert)
+;; 	abc
+;;
+;; (let ((nerd-icons-font-family "UDEV Gothic NFLG"))
+;;   (nerd-icons-insert))
+;; 	abcd
 
 (provide 'init)
 

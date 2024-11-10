@@ -365,6 +365,10 @@
            (corfu-on-exact-match . nil)
            (corfu-popupinfo-delay . '(1.0 . 0.5))))
 
+(leaf dired-preview
+  :doc "M-x dired-preview-mode でプレビューを表示する"
+  :ensure t)
+
 (leaf edit-indirect
   :ensure t)
 

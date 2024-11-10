@@ -197,6 +197,12 @@
   (image-auto-resize . t)
 )
 
+(leaf lua-ts-mode
+  :mode "\\.lua\\'"
+  :custom
+  (lua-ts-indent-offset . 4)
+)
+
 (leaf nxml
   :bind (("C-c C-e" . 'my-nxml-insert-tag)
          ("C-c C-p" . 'my-nxml-insert-paragraph))
@@ -509,6 +515,7 @@
           (ruby "https://github.com/tree-sitter/tree-sitter-ruby")
           ;; user based
           (mermaid "https://github.com/monaqa/tree-sitter-mermaid")
+          (lua  "https://github.com/tree-sitter-grammars/tree-sitter-lua")
           (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml")
         ))
 

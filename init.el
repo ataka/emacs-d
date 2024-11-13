@@ -621,6 +621,19 @@
 	       (tcode-set-action-to-table '(29 9) "虍")
 	       )))
 
+(defun my/tcode-set-cursor-color ()
+  (let ((mac-tcode-p (= 0 (call-process-shell-command "defaults read ~/Library/Preferences/com.apple.HIToolbox.plist AppleSelectedInputSources | grep -q MacTcode")))
+        (tcode-mode-p tcode-mode))
+    (cond
+     ((and mac-tcode-p tcode-mode-p) (set-cursor-color "red"))
+     (mac-tcode-p                    (set-cursor-color "orange"))
+     (tcode-mode-p                   (set-cursor-color "#50fa7b"))
+     (t                              (set-cursor-color "black"))))
+  )
+
+(add-function :after after-focus-change-function #'my/tcode-set-cursor-color)
+(add-hook 'tcode-toggle-hook #'my/tcode-set-cursor-color)
+
 ;; T-Code extended zap to char.
 (global-set-key "\M-z" 'tcode-zap-to-char)
 

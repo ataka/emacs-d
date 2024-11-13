@@ -200,7 +200,7 @@
 (leaf lua-ts-mode
   :mode "\\.lua\\'"
   :custom
-  (lua-ts-indent-offset . 4)
+  (lua-ts-indent-offset . 2)
 )
 
 (leaf nxml

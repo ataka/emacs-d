@@ -540,7 +540,13 @@
   (when (treesit-language-available-p 'ruby)
     (setq major-mode-remap-alist (cons '(ruby-mode . ruby-ts-mode) major-mode-remap-alist))
     )
-  )
+)
+
+(leaf treesit-fold
+  :doc "Tree-Sitter を使ってコードの folding をサポートする
+
+  実行には各モードで M-x treesit-fold-indicators-mode を実行する"
+  :vc ( :url "https://github.com/emacs-tree-sitter/treesit-fold"))
 
 
 ;;

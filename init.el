@@ -524,6 +524,7 @@
           ;; user based
           (mermaid "https://github.com/monaqa/tree-sitter-mermaid")
           (lua  "https://github.com/tree-sitter-grammars/tree-sitter-lua")
+          (toml "https://github.com/tree-sitter-grammars/tree-sitter-toml")
           (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml")
         ))
 

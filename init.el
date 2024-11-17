@@ -468,6 +468,10 @@
   :init (projectile-mode +1)
   :bind (("C-c p" . projectile-command-map)))
 
+(leaf rainbow-mode
+  "カラーコードを背景色で表示する"
+  :ensure t)
+
 (leaf ripgrep
   :ensure t)
 

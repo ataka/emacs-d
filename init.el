@@ -239,6 +239,9 @@
     (pixel-scroll-precision-mode t))
 )
 
+(leaf toml-ts-mode
+  :mode "\\.toml\\'")
+
 (leaf window
   :custom
   ;; ウィンドウが左右分割されるのを抑制する NEW in 23.1

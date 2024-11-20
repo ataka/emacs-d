@@ -409,9 +409,16 @@
   :bind (("C-c v" . magit-status)))
 
 (leaf magit-delta
+  :doc "magit-delta は line-numbers や side-by-side と (まだ) 一緒には動かないのでケアが必要です
+  ref. https://github.com/dandavison/magit-delta/issues/13"
   :ensure t
   :after magit
-  :hook (magit-mode-hook . magit-delta-mode))
+  :hook (magit-mode-hook . magit-delta-mode)
+  :custom
+  (magit-delta-delta-args . `("--max-line-distance" "0.6"
+                              "--true-color" ,(if xterm-color--support-truecolor "always" "never")
+                              "--color-only"
+                              "--features" "magit-delta")))
 
 (leaf marginalia
   :ensure t

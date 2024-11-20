@@ -408,6 +408,11 @@
   :ensure t
   :bind (("C-c v" . magit-status)))
 
+(leaf magit-delta
+  :ensure t
+  :after magit
+  :hook (magit-mode-hook . magit-delta-mode))
+
 (leaf marginalia
   :ensure t
   :init (marginalia-mode 1))

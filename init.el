@@ -410,15 +410,18 @@
 
 (leaf magit-delta
   :doc "magit-delta は line-numbers や side-by-side と (まだ) 一緒には動かないのでケアが必要です
-  ref. https://github.com/dandavison/magit-delta/issues/13"
+  ref. https://github.com/dandavison/magit-delta/issues/13
+
+  `:custom` 実行のタイミングでは `xterm-color--support-truecolor` が定義されておらずエラーになるので、`:config` で設定しています。"
   :ensure t
+  :when (executable-find "delta")
   :after magit
   :hook (magit-mode-hook . magit-delta-mode)
-  :custom
-  (magit-delta-delta-args . `("--max-line-distance" "0.6"
-                              "--true-color" ,(if xterm-color--support-truecolor "always" "never")
-                              "--color-only"
-                              "--features" "magit-delta")))
+  :config
+  (setq magit-delta-delta-args `("--max-line-distance" "0.6"
+                                 "--true-color" ,(if xterm-color--support-truecolor "always" "never")
+                                 "--color-only"
+                                 "--features" "magit-delta")))
 
 (leaf marginalia
   :ensure t

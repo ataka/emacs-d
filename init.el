@@ -593,20 +593,33 @@
 (setq tcode-auto-help 'delete-the-char)
 
 (add-hook 'tcode-ready-hook
-	  '(lambda ()
-;; 	     (if (y-or-n-p "Dvorak keyboard? ")
-;; 		 (tcode-set-key-layout "dvorak")
-;; 	       (set-tcode-mode-key "/" nil)
-;; 	       (setq tcode-input-command-list
-;; 		     (cons 'nxml-electric-slash tcode-input-command-list)))
-	     (tcode-set-key-layout "dvorak")
-	     (setq tcode-input-command-list
-		   (cons 'org-self-insert-command tcode-input-command-list))
-	     (tcode-initialize-input-statistics)
-	     (set-tcode-mode-key "\\" 'tcode-insert-ya-outset)
-;	     (set-tcode-mode-key "[" 'tcode-katakana-previous-char)
-;	     (set-tcode-mode-key "]" 'tcode-mazegaki-show-yomi-region))
-	     ))
+	      '(lambda ()
+             ;; 	     (if (y-or-n-p "Dvorak keyboard? ")
+             ;; 		 (tcode-set-key-layout "dvorak")
+             ;; 	       (set-tcode-mode-key "/" nil)
+             ;; 	       (setq tcode-input-command-list
+             ;; 		     (cons 'nxml-electric-slash tcode-input-command-list)))
+	         (tcode-set-key-layout "dvorak")
+	         (setq tcode-input-command-list
+		           (cons 'org-self-insert-command tcode-input-command-list))
+	         (tcode-initialize-input-statistics)
+	         (set-tcode-mode-key "\\" 'tcode-insert-ya-outset)
+                                        ;	     (set-tcode-mode-key "[" 'tcode-katakana-previous-char)
+                                        ;	     (set-tcode-mode-key "]" 'tcode-mazegaki-show-yomi-region))
+
+             (defun my/tcode-set-cursor-color ()
+               (let ((mac-tcode-p (= 0 (call-process-shell-command "defaults read ~/Library/Preferences/com.apple.HIToolbox.plist AppleSelectedInputSources | grep -q MacTcode")))
+                     (tcode-mode-p tcode-mode))
+                 (cond
+                  ((and mac-tcode-p tcode-mode-p) (set-cursor-color "red"))
+                  (mac-tcode-p                    (set-cursor-color "orange"))
+                  (tcode-mode-p                   (set-cursor-color "#50fa7b"))
+                  (t                              (set-cursor-color "black"))))
+               )
+
+             (add-function :after after-focus-change-function #'my/tcode-set-cursor-color)
+             (add-hook 'tcode-toggle-hook #'my/tcode-set-cursor-color)
+	         ))
 
 (setq tcode-default-input-method "japanese-TT-Code")
 (add-hook 'tcode-after-load-table-hook
@@ -643,19 +656,6 @@
 	       (tcode-set-action-to-table '(28 9) "斤")
 	       (tcode-set-action-to-table '(29 9) "虍")
 	       )))
-
-(defun my/tcode-set-cursor-color ()
-  (let ((mac-tcode-p (= 0 (call-process-shell-command "defaults read ~/Library/Preferences/com.apple.HIToolbox.plist AppleSelectedInputSources | grep -q MacTcode")))
-        (tcode-mode-p tcode-mode))
-    (cond
-     ((and mac-tcode-p tcode-mode-p) (set-cursor-color "red"))
-     (mac-tcode-p                    (set-cursor-color "orange"))
-     (tcode-mode-p                   (set-cursor-color "#50fa7b"))
-     (t                              (set-cursor-color "black"))))
-  )
-
-(add-function :after after-focus-change-function #'my/tcode-set-cursor-color)
-(add-hook 'tcode-toggle-hook #'my/tcode-set-cursor-color)
 
 ;; T-Code extended zap to char.
 (global-set-key "\M-z" 'tcode-zap-to-char)

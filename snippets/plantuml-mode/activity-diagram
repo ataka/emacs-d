@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: activity-diagram
+# key: pa
+# --
+@startuml
+title "$0"
+
+
+@enduml

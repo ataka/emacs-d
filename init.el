@@ -150,6 +150,10 @@
 (leaf ansi-color
   :hook (compilation-filter . ansi-color-compilation-filter)) ; *Compilation* バッファーで ANSI Color に色を付ける。
 
+(leaf autorevert
+  :custom
+  (auto-revert-mode-text . " ρ"))
+
 (leaf calendar
   :config
   ;; https://emacs.stackexchange.com/questions/42529/insert-date-using-a-calendar
@@ -813,6 +817,41 @@
 ;; (let ((nerd-icons-font-family "UDEV Gothic NFLG"))
 ;;   (nerd-icons-insert))
 ;; 	abcd
+
+;;
+;; Mode line
+;;
+(defvar my-mode-line-cleaner-alist
+  `(;; Minor modes (start with 'space')
+    (eldoc-mode         . "")   ; ElDoc
+    (git-gutter-mode    . " γ") ; GitGutter
+    (outline-minor-mode . " ο") ; Outl
+    (projectile-mode    . " π") ; Projectile
+    (yas-minor-mode     . " σ") ; yes / σ for snippet
+    ;; Major modes
+;    (lisp-interaction-mode . "Li")
+    )
+  "Alist for `clean-mode-line'.
+
+When you add a new element to the alist, keep in mind that you
+must pass the correct minor/major mode symbol and a string you
+want to use in the modeline *in lieu of* the original.
+
+Copied from https://www.masteringemacs.org/article/hiding-replacing-modeline-strings")
+
+(defun my-clean-mode-line ()
+  (interactive)
+  (cl-loop for cleaner in my-mode-line-cleaner-alist
+           do (let* ((mode (car cleaner))
+                     (mode-str (cdr cleaner))
+                     (old-mode-str (cdr (assq mode minor-mode-alist))))
+                (when old-mode-str
+                  (setcar old-mode-str mode-str))
+                ;; major mode
+                (when (eq mode major-mode)
+                  (setq mode-name mode-str)))))
+
+(add-hook 'after-change-major-mode-hook #'my-clean-mode-line)
 
 (provide 'init)
 

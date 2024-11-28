@@ -492,7 +492,10 @@
 
 (leaf rainbow-mode
   "カラーコードを背景色で表示する"
-  :ensure t)
+  :ensure t
+  :hook
+  (emacs-lisp-mode-hook . rainbow-mode)
+  (toml-ts-mode-hook . rainbow-mode))
 
 (leaf ripgrep
   :ensure t)

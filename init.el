@@ -463,6 +463,10 @@
   :config
   (add-hook 'dired-mode-hook #'nerd-icons-dired-mode))
 
+(leaf nushell-ts-mode
+  :ensure t
+  :mode ("\\.nu\\'" . nushell-ts-mode))
+
 (leaf orderless
   :ensure t
   :custom ((completion-styles . '(orderless basic))
@@ -548,6 +552,7 @@
           (ruby "https://github.com/tree-sitter/tree-sitter-ruby")
           ;; user based
           (mermaid "https://github.com/monaqa/tree-sitter-mermaid")
+          (nu   "https://github.com/nushell/tree-sitter-nu")
           (lua  "https://github.com/tree-sitter-grammars/tree-sitter-lua")
           (toml "https://github.com/tree-sitter-grammars/tree-sitter-toml")
           (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml")

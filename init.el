@@ -183,6 +183,11 @@
   (add-hook 'sh-mode-hook 'eglot-ensure)
   (add-hook 'bash-ts-mode-hook 'eglot-ensure)
 
+  ;; Lua
+  ;;
+  ;; $ brew install lua-language-server
+  (add-hook 'lua-ts-mode-hook #'eglot-ensure)
+
   ;; Ruby
   ;;
   ;; $ gem install solargraph

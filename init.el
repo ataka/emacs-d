@@ -507,6 +507,11 @@
   :init (projectile-mode +1)
   :bind (("C-c p" . projectile-command-map)))
 
+(leaf rainbow-delimiters
+  :ensure t
+  :hook
+  (prog-mode-hook . rainbow-delimiters-mode))
+
 (leaf rainbow-mode
   "カラーコードを背景色で表示する"
   :ensure t

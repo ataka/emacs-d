@@ -251,6 +251,14 @@
 (leaf toml-ts-mode
   :mode "\\.toml\\'")
 
+(leaf view-mode
+  :config
+  (add-hook 'find-file-hook
+            (lambda ()
+              (when (string-match "\\.gz\\'" buffer-file-name)
+                (view-mode 1))))
+)
+
 (leaf window
   :custom
   ;; ウィンドウが左右分割されるのを抑制する NEW in 23.1

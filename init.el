@@ -849,11 +849,12 @@
 ;;
 (defvar my-mode-line-cleaner-alist
   `(;; Minor modes (start with 'space')
-    (eldoc-mode         . "")   ; ElDoc
-    (git-gutter-mode    . " γ") ; GitGutter
-    (outline-minor-mode . " ο") ; Outl
-    (projectile-mode    . " π") ; Projectile
-    (yas-minor-mode     . " σ") ; yes / σ for snippet
+    (eldoc-mode         . "")    ; ElDoc
+    (git-gutter-mode    . " γ")  ; GitGutter
+    (outline-minor-mode . " ο")  ; Outl
+    (projectile-mode    . " π")  ; Projectile
+    (rainbow-mode       . " ") ; Rbow
+    (yas-minor-mode     . " σ")  ; yes / σ for snippet
     ;; Major modes
 ;    (lisp-interaction-mode . "Li")
     )

@@ -264,6 +264,11 @@
   ;; ウィンドウが左右分割されるのを抑制する NEW in 23.1
   (split-width-threshold . nil))
 
+(leaf which-key
+  :emacs>= 30.1
+  :config
+  (which-key-mode 1))
+
 (leaf whitestpace
   ; 行頭のスペースだけ目立たせることは出来ない?
   :custom ((whitespace-style . '(face
@@ -854,6 +859,7 @@
     (outline-minor-mode . " ο")  ; Outl
     (projectile-mode    . " π")  ; Projectile
     (rainbow-mode       . " ") ; Rbow
+    (which-key-mode     . "")    ; WK
     (yas-minor-mode     . " σ")  ; yes / σ for snippet
     ;; Major modes
 ;    (lisp-interaction-mode . "Li")

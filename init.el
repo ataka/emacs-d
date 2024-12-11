@@ -401,6 +401,14 @@
            (corfu-on-exact-match . nil)
            (corfu-popupinfo-delay . '(1.0 . 0.5))))
 
+(leaf diredfl
+  :doc "Dired に Font-Lock で色を付ける"
+  :ensure t
+  :custom-face
+  (diredfl-dir-name . '((t (:foreground "DarkRed" :background nil))))
+  :config
+  (diredfl-global-mode))
+
 (leaf dired-preview
   :doc "M-x dired-preview-mode でプレビューを表示する"
   :ensure t)

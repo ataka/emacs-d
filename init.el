@@ -175,6 +175,15 @@
     (make-empty-file custom-file))
   (load custom-file))
 
+(leaf dired
+  :custom
+  ;; -l : 必須オプション; 策細情報を表示する
+  ;; -a : 隠しファイルも表示する
+  ;; -h : ファイルサイズを K,M を使って表示する
+  ;; -g : オーナー情報を表示しない
+  ;; -o : グループ情報を表示しない
+  (dired-listing-switches . "-lahgo"))
+
 (leaf eglot
   :config
   ;; Bash

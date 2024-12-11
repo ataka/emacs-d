@@ -288,6 +288,8 @@
            (whitespace-space-regexp . "^\t*\\( +\\)")
 ))
 
+(leaf yaml-ts-mode
+  :mode ("\\.ya?ml\\'" . yaml-ts-mode))
 
 ;;
 ;; Personal Packages

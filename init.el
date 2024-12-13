@@ -185,6 +185,11 @@
   (dired-listing-switches . "-lahgo"))
 
 (leaf eglot
+  :doc
+  "M-, 元の場所へ戻る
+   M-. 定義元へジャンプする
+   M-? 参照元へジャンプする
+   M-x eglot-rename リネーム"
   :config
   ;; Bash
   ;;

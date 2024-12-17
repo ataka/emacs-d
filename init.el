@@ -255,6 +255,15 @@
   :after org
   :require t)
 
+(leaf tab-bar
+  :custom-face
+  (tab-bar-tab          . '((t (:foreground "black"   :background "white" :box nil))))
+  (tab-bar-tab-inactive . '((t (:foreground "#4c4f69" :background "#ccd0da")))) ; Catppuccin.Latte.{text, surface0}
+  :custom
+  (tab-bar-new-button-show . nil)
+  (tab-bar-close-button-show . nil)
+)
+
 (leaf pixel-scroll
   ;; スクロールを滑らかにする NEW in 29.1
   :init

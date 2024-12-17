@@ -443,9 +443,9 @@
   :doc "Git の変更差分を Fringe に表示する"
   :ensure t
   :custom-face
-  (git-gutter:added    . '((t (:background "#50fa7b"))))
-  (git-gutter:deleted  . '((t (:background "#ff79c6"))))
-  (git-gutter:modified . '((t (:background "#f1fa8c"))))
+  (git-gutter:added    . '((t (:background "#40a02b")))) ; catppuccin.latte.green
+  (git-gutter:deleted  . '((t (:background "#d20f39")))) ; catppuccin.latte.red
+  (git-gutter:modified . '((t (:background "#df8e1d")))) ; catppuccin.latte.yellow
   :config
   (global-git-gutter-mode 1)
 )

@@ -457,7 +457,9 @@
            (imenu-list-auto-resize . nil)))
 
 (leaf indent-bars
-  :ensure t)
+  :ensure t
+  :custom
+  (indent-bars-width-frac . 0.1)) ; default 0.25
 
 (leaf magit
   :ensure t

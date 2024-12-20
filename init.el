@@ -562,6 +562,9 @@
 (leaf ripgrep
   :ensure t)
 
+(leaf show-font
+  :ensure t)
+
 (leaf swift-mode
   :ensure t)
 

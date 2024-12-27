@@ -167,6 +167,14 @@
   (define-key calendar-mode-map (kbd "RET") 'calendar-insert-date)
 )
 
+(leaf completion-preview
+  :emacs>= 30.1
+  :custom
+  (completion-preview-minimum-symbol-length . 2)
+  :config
+  (global-completion-preview-mode 1)
+)
+
 (leaf cus-edit
   :custom
   `(custom-file . ,(expand-file-name "custom.el" user-emacs-directory))
@@ -424,14 +432,7 @@
   :doc "Dired に Font-Lock で色を付ける"
   :ensure t
   :custom-face
-  (diredfl-dir-name    . '((t (:foreground "#1e66f5" :background nil)))) ; catppuccin.latte.blue
-  (diredfl-file-name   . '((t (:foreground "#4c4f69" :background nil)))) ; catppuccin.latte.text
-  (diredfl-file-suffix . '((t (:foreground "#9ca0b0" :background nil)))) ; catppuccin.latte.overlay0
-  (diredfl-dir-priv    . '((t (:foreground "#1e66f5" :background nil)))) ; catppuccin.latte.blue
-  (diredfl-read-priv   . '((t (:foreground "#df8e1d" :background nil)))) ; catppuccin.latte.yellow
-  (diredfl-write-priv  . '((t (:foreground "#d20f39" :background nil)))) ; catppuccin.latte.red
-  (diredfl-exec-priv   . '((t (:foreground "#40a02b" :background nil)))) ; catppuccin.latte.green
-  (diredfl-no-priv     . '((t (:foreground "#6c6f85" :background nil)))) ; catppuccin.latte.subtext0
+  (diredfl-dir-name . '((t (:foreground "DarkRed" :background nil))))
   :config
   (diredfl-global-mode))
 
@@ -904,6 +905,7 @@
 ;;
 (defvar my-mode-line-cleaner-alist
   `(;; Minor modes (start with 'space')
+    (completion-preview-mode . "") ; CP
     (eldoc-mode         . "")    ; ElDoc
     (git-gutter-mode    . " γ")  ; GitGutter
     (outline-minor-mode . " ο")  ; Outl

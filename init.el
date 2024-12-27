@@ -216,10 +216,16 @@
   (add-hook 'ruby-mode-hook 'eglot-ensure)
   (add-hook 'ruby-ts-mode-hook 'eglot-ensure)
 
+  ;; Swift
+  (add-hook 'swift-mode-hook #'eglot-ensure)
+
   ;; TypeScript
   ;;
   ;; $ npm install -g typescript-language-server typescript
   (add-hook 'typescript-mode-hook 'eglot-ensure)
+
+  :defer-config
+  (add-to-list 'eglot-server-programs '(swift-mode . ("sourcekit-lsp")))
 )
 
 (leaf image

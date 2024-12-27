@@ -438,7 +438,14 @@
   :doc "Dired に Font-Lock で色を付ける"
   :ensure t
   :custom-face
-  (diredfl-dir-name . '((t (:foreground "DarkRed" :background nil))))
+  (diredfl-dir-name    . '((t (:foreground "#1e66f5" :background nil)))) ; catppuccin.latte.blue
+  (diredfl-file-name   . '((t (:foreground "#4c4f69" :background nil)))) ; catppuccin.latte.text
+  (diredfl-file-suffix . '((t (:foreground "#9ca0b0" :background nil)))) ; catppuccin.latte.overlay0
+  (diredfl-dir-priv    . '((t (:foreground "#1e66f5" :background nil)))) ; catppuccin.latte.blue
+  (diredfl-read-priv   . '((t (:foreground "#df8e1d" :background nil)))) ; catppuccin.latte.yellow
+  (diredfl-write-priv  . '((t (:foreground "#d20f39" :background nil)))) ; catppuccin.latte.red
+  (diredfl-exec-priv   . '((t (:foreground "#40a02b" :background nil)))) ; catppuccin.latte.green
+  (diredfl-no-priv     . '((t (:foreground "#6c6f85" :background nil)))) ; catppuccin.latte.subtext0
   :config
   (diredfl-global-mode))
 

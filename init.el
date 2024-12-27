@@ -855,15 +855,56 @@
 ;;
 (setq use-default-font-for-symbols nil)
 
-;; UDEV Gothic NFLG 2.0 is available at https://github.com/yuru7/udev-gothic
-(set-face-attribute 'default nil :family "UDEV Gothic NFLG" :height 120)
-;(set-fontset-font t 'unicode (font-spec :family "UDEV Gothic NFLG") nil 'append)
+(setq my-font-style 'udev-gothic)
+(setq my-font-style 'monolisa)
+(cond
+ ((eq my-font-style 'udev-gothic)
+  ;; UDEV Gothic NFLG 2.0 is available at https://github.com/yuru7/udev-gothic
+  (set-face-attribute 'default nil :family "UDEV Gothic NFLG" :height 120)
+  (set-fontset-font t 'unicode (font-spec :family "UDEV Gothic NFLG") nil 'append)
 
-;; BIZ UDGothic is installed to macOS by default
-(set-face-attribute 'fixed-pitch nil :family "BIZ UDGothic")
+  ;; BIZ UDGothic is installed to macOS by default
+  (set-face-attribute 'fixed-pitch nil :family "BIZ UDGothic")
 
-;; BIZ UDPGothic is available at https://fonts.google.com/specimen/BIZ+UDPGothic
-(set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
+  ;; BIZ UDPGothic is available at https://fonts.google.com/specimen/BIZ+UDPGothic
+  (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
+  )
+
+ ((eq my-font-style 'monolisa)
+  (set-face-attribute 'default nil :family "MonoLisa r1" :height 120)
+  (set-fontset-font t 'japanese-jisx0213.2004-1 (font-spec :family "BIZ UDGothic") nil 'append)
+  (let ((ja-font (font-spec :family "BIZ UDGothic")))
+    (set-fontset-font t #x2025 ja-font) ; ‥
+    (set-fontset-font t #x2026 ja-font) ; …
+    (set-fontset-font t #x203b ja-font) ; ※
+    (set-fontset-font t #x25a0 ja-font) ; ■
+    (set-fontset-font t #x25a1 ja-font) ; □
+    (set-fontset-font t #x25b2 ja-font) ; ▲
+    (set-fontset-font t #x25b3 ja-font) ; △
+    (set-fontset-font t #x25bc ja-font) ; ▼
+    (set-fontset-font t #x25bd ja-font) ; ▽
+    (set-fontset-font t #x25c6 ja-font) ; ◆
+    (set-fontset-font t #x25c7 ja-font) ; ◇
+    (set-fontset-font t #x25cb ja-font) ; ○
+    (set-fontset-font t #x25ce ja-font) ; ◎
+    (set-fontset-font t #x25cf ja-font) ; ●
+    (set-fontset-font t #x2605 ja-font) ; ★
+    (set-fontset-font t #x2606 ja-font) ; ☆
+  )
+  (add-to-list 'face-font-rescale-alist `("BIZ UDGothic" . ,(/ 150.0 120))) ; 1.25
+
+  (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")
+  (add-to-list 'face-font-rescale-alist `("JetBrainsMono.*" . ,(/ 130.0 120))) ; 1.083...3
+
+  (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
+
+  (nerd-icons-set-font)
+  )
+
+ (t
+  (message "No font settings")
+  )
+)
 
 ;; Victor Mono is available at https://rubjo.github.io/victor-mono/
 ;; Hiragino Maru Gothic ProN is installed to macOS by default
@@ -886,9 +927,35 @@
                      "<$" "<=" "<>" "<-" "<<" "<+" "</" "#{" "#[" "#:" "#=" "#!"
                      "##" "#(" "#?" "#_" "%%" ".=" ".-" ".." ".?" "+>" "++" "?:"
                      "?=" "?." "??" ";;" "/*" "/=" "/>" "//" "__" "~~" "(*" "*)"
-                     "\\\\" "://")))
-    (ligature-set-ligatures 'prog-mode ligatures)
-    (ligature-set-ligatures 'markdown-mode ligatures))
+                     "\\\\" "://"))
+        (monolisa-ligatures
+         '(;; LIGA
+           "<!---" "--->" "|||>" "<!--" "<|||" "<==>" ">>>=" "-->" "->>"
+           "-<<" "!==" "#_(" "/==" "||>" "||=" "|->" "&=" "&^="
+           "&^" "===" "==>" "=>>" "=<<" "=/=" ">->" ">=>" ">>="
+           ">>=" "<--" "<->" "<-<" "<||" "<|>" "<=" "<==" "<=>"
+           "<=<" "<<-" "<<=" "<~>" "<~~" "~~>" ">&-" "<&-" "&>>"
+           "&>" "->" "-<" "-~" "!=" "#_" "/=" "|=" "|>"
+           "==" "=>" ">-" ">=" "<-" "<|" "<~" "~-" "~@"
+           "~=" "~>" "~~"
+           ;; CALT
+           "---" "'''" "\"\"\"" "..." "..<" "..=" "{|" "[|" ".?"
+           "::" ":::" "::=" ":=" ":>" ":<" ";;" "!!" "!!."
+           "!!!" "?." "?:" "??" "?=" "**" "***" "*>" "*/"
+           "--" "-=" "*=" "+=" "%=" "#:" "#!" "#?" "##"
+           "###" "####" "#=" "/*" "/>" "///" "//" "/**" "$("
+           ">&" "<&" "&&" "|}" "|]" "&>" ".." ".=" "++"
+           "+++" "+>" "=:=" "=!=" ">:" ">>" ">(" ">>>" "<("
+           "<:" "<*" "<*>" "<$" "<$>" "<+" "<+>" "<>" "<<"
+           "<<<" "</" "</>" "^=" "%%"
+           ;; EXADECIMAL X (SS11)
+           "0x0" "0x1" "0x2" "0x3" "0x4" "0x5" "0x6" "0x7" "0x8" "0x9"
+           "0xa" "0xb" "0xc" "0xd" "0xe" "0xf"
+           "0xA" "0xB" "0xC" "0xD" "0xE" "0xF"
+           ;; THIN BACKSLASH (SS12)
+           "\\\\"
+           )))
+    (ligature-set-ligatures '(prog-mode markdown-mode org-mode) monolisa-ligatures))
   (global-ligature-mode t)
 )
 

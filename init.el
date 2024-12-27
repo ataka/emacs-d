@@ -983,7 +983,7 @@
     (git-gutter-mode    . " γ")  ; GitGutter
     (outline-minor-mode . " ο")  ; Outl
     (projectile-mode    . " π")  ; Projectile
-    (rainbow-mode       . " ") ; Rbow
+    (rainbow-mode       . "  ") ; Rbow
     (which-key-mode     . "")    ; WK
     (yas-minor-mode     . " σ")  ; yes / σ for snippet
     ;; Major modes

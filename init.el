@@ -583,6 +583,7 @@
   :ensure t
   :hook
   (emacs-lisp-mode-hook . rainbow-mode)
+  (org-mode-hook . rainbow-mode)
   (toml-ts-mode-hook . rainbow-mode))
 
 (leaf ripgrep

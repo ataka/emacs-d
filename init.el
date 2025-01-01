@@ -989,6 +989,7 @@
     (completion-preview-mode . "") ; CP
     (eldoc-mode         . "")    ; ElDoc
     (git-gutter-mode    . " γ")  ; GitGutter
+    (nerd-icons-dired-mode . " ") ; nerd-icons-dired-mode
     (outline-minor-mode . " ο")  ; Outl
     (projectile-mode    . " π")  ; Projectile
     (rainbow-mode       . "  ") ; Rbow

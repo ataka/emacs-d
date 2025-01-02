@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: pre-code
+# key: pre
+# --
+<pre><code class="language-$1"
+>$0
+</code></pre>

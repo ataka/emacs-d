@@ -984,7 +984,16 @@
 ;;
 ;; Mode line
 ;;
-(defvar my-mode-line-cleaner-alist
+(defvar my-mode-line-cleaner-alist nil
+  "Alist for `clean-mode-line'.
+
+When you add a new element to the alist, keep in mind that you
+must pass the correct minor/major mode symbol and a string you
+want to use in the modeline *in lieu of* the original.
+
+Copied from https://www.masteringemacs.org/article/hiding-replacing-modeline-strings")
+(defun my-mode-line-make-cleaner-alist ()
+    ""
   `(;; Minor modes (start with 'space')
     (completion-preview-mode . "") ; CP
     (eldoc-mode         . "")    ; ElDoc
@@ -996,15 +1005,10 @@
     (which-key-mode     . "")    ; WK
     (yas-minor-mode     . " σ")  ; yes / σ for snippet
     ;; Major modes
-;    (lisp-interaction-mode . "Li")
-    )
-  "Alist for `clean-mode-line'.
+    ;    (lisp-interaction-mode . "Li")
+    ))
+(setq my-mode-line-cleaner-alist (my-mode-line-make-cleaner-alist))
 
-When you add a new element to the alist, keep in mind that you
-must pass the correct minor/major mode symbol and a string you
-want to use in the modeline *in lieu of* the original.
-
-Copied from https://www.masteringemacs.org/article/hiding-replacing-modeline-strings")
 
 (defun my-clean-mode-line ()
   (interactive)

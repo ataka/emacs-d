@@ -978,7 +978,7 @@
            ;; THIN BACKSLASH (SS12)
            "\\\\"
            )))
-    (ligature-set-ligatures '(prog-mode markdown-mode org-mode) monolisa-ligatures))
+    (ligature-set-ligatures '(prog-mode markdown-mode org-mode nxml-mode) monolisa-ligatures))
   (global-ligature-mode t)
 )
 

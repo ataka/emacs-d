@@ -513,8 +513,23 @@
 (leaf markdown-mode
   :ensure t
   :mode ("\\.md\\'" . gfm-mode)
-  :custom ((markdown-fontify-code-blocks-natively . t)
-           (markdown-header-scaling . t)))
+  :custom
+  (markdown-command . `("pandoc"
+                        ,(concat "--from=markdown"
+                                 "-auto_identifiers"
+                                 "-hard_line_breaks"
+                                 "+yaml_metadata_block")
+                        "--to=html5"
+                        "--no-highlight"
+                        "--preserve-tabs"
+                        "--wrap=none"
+                        "--shift-heading-level-by=3"
+                        "--standalone"
+                        "--template=mytemplate.html"
+                        ))
+  (markdown-command-needs-filename . t)
+  (markdown-fontify-code-blocks-natively . t)
+  (markdown-header-scaling . t))
 
 (leaf mermaid-mode
   :doc "mmdc コマンドをインストールするために

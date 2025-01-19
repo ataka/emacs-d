@@ -914,6 +914,8 @@
     (set-fontset-font t #x2605 ja-font) ; ★
     (set-fontset-font t #x2606 ja-font) ; ☆
   )
+  ;; SF Symbols
+  (set-fontset-font t nil "SF Pro Display" nil 'append)
   (add-to-list 'face-font-rescale-alist `("BIZ UDGothic" . ,(/ 150.0 120))) ; 1.25
 
   (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")

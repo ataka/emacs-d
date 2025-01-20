@@ -487,6 +487,9 @@
   :custom
   (indent-bars-width-frac . 0.1)) ; default 0.25
 
+(leaf just-ts-mode
+  :ensure t)
+
 (leaf magit
   :ensure t
   :bind (("C-c v" . magit-status)))
@@ -659,6 +662,7 @@
           (lua  "https://github.com/tree-sitter-grammars/tree-sitter-lua")
           (toml "https://github.com/tree-sitter-grammars/tree-sitter-toml")
           (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml")
+          (just "https://github.com/IndianBoy42/tree-sitter-just")
         ))
 
   ;;

@@ -490,6 +490,10 @@
 (leaf just-ts-mode
   :ensure t)
 
+(leaf kbd-mode
+  :doc "KMonad の設定ファイル *.kbd の編集用メジャーモード"
+  :vc (:url "https://github.com/kmonad/kbd-mode"))
+
 (leaf magit
   :ensure t
   :bind (("C-c v" . magit-status)))

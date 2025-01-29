@@ -941,7 +941,7 @@
 
 ;; Victor Mono is available at https://rubjo.github.io/victor-mono/
 ;; Hiragino Maru Gothic ProN is installed to macOS by default
-(create-fontset-from-ascii-font "Victor Mono" nil "my_header")
+(create-fontset-from-ascii-font "VictorMono Nerd Font Mono" nil "my_header")
 (set-fontset-font "fontset-my_header" 'unicode "Hiragino Maru Gothic ProN" nil 'append)
 
 (leaf ligature

@@ -1034,6 +1034,23 @@ Copied from https://www.masteringemacs.org/article/hiding-replacing-modeline-str
     ))
 (setq my-mode-line-cleaner-alist (my-mode-line-make-cleaner-alist))
 
+;; Show Git branch information to mode-line
+(let ((cell (or (memq 'mode-line-position mode-line-format)
+		(memq 'mode-line-buffer-identification mode-line-format)))
+      (newcdr '(:eval (my/update-git-branch-mode-line))))
+  (unless (member newcdr mode-line-format)
+    (setcdr cell (cons newcdr (cdr cell)))))
+
+(defun my/update-git-branch-mode-line ()
+  "Copied from https://syohex.hatenablog.com/entry/20130201/1359731697"
+  (let* ((branch (replace-regexp-in-string
+                  "[\r\n]+\\'" ""
+                  (shell-command-to-string "git symbolic-ref -q HEAD")))
+         (mode-line-str (if (string-match "^refs/heads/" branch)
+                            (format "[%s]" (substring branch 11))
+                          "[Not Repo]")))
+    (propertize mode-line-str
+                'face '((:foreground "Dark green" :weight bold)))))
 
 (defun my-clean-mode-line ()
   (interactive)

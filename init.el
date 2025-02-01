@@ -490,6 +490,7 @@
   (indent-bars-width-frac . 0.1)) ; default 0.25
 
 (leaf just-ts-mode
+  :mode ("[Jj]ustfile\\'" . just-ts-mode)
   :ensure t)
 
 (leaf kbd-mode

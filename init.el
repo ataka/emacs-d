@@ -278,6 +278,12 @@
   (tab-bar-close-button-show . nil)
 )
 
+(leaf text-mode
+  :custom
+  ;; ispell を補完候補に入れない / KMonad と相性が良くないようなのです
+  (text-mode-ispell-word-completion . nil)
+)
+
 (leaf pixel-scroll
   ;; スクロールを滑らかにする NEW in 29.1
   :init
@@ -432,8 +438,6 @@
   (corfu-cycle . t)
   (corfu-on-exact-match . nil)
   (corfu-popupinfo-delay . '(1.0 . 0.5))
-  ;; ispell を補完候補に入れない / KMonad と相性が良くないようなのです
-  (text-mode-ispell-word-completion . nil)
 )
 
 (leaf diredfl

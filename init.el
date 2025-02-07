@@ -482,6 +482,10 @@
   (global-git-gutter-mode 1)
 )
 
+(leaf gnuplot
+  :ensure t
+  :mode ("\\.plt\\'" . gnuplot-mode))
+
 (leaf imenu-list
   :ensure t
   :custom ((imenu-list-size . 0.3)

@@ -270,6 +270,11 @@
   :require t)
 
 (leaf tab-bar
+  :doc "タブバーを表示する
+
+- C-TAB : 次のタブへ移動する
+- C-S-TAB : 前のタブへ移動する
+- C-u ARG M-x tab-bar-move-to : タブを ARG へ動かす"
   :custom-face
   (tab-bar-tab          . '((t (:foreground "black"   :background "white" :box nil))))
   (tab-bar-tab-inactive . '((t (:foreground "#4c4f69" :background "#ccd0da")))) ; Catppuccin.Latte.{text, surface0}

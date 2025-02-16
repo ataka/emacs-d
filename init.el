@@ -542,8 +542,8 @@
                         "--preserve-tabs"
                         "--wrap=none"
                         "--shift-heading-level-by=3"
-                        "--standalone"
-                        "--template=mytemplate.html"
+;                        "--standalone"
+;                        "--template=mytemplate.html"
                         ))
   (markdown-command-needs-filename . t)
   (markdown-fontify-code-blocks-natively . t)

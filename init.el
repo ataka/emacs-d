@@ -192,6 +192,10 @@
   ;; -o : グループ情報を表示しない
   (dired-listing-switches . "-lahgo"))
 
+(leaf editorconfig
+  :config
+  (editorconfig-mode 1))
+
 (leaf eglot
   :doc
   "M-, 元の場所へ戻る

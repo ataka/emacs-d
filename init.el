@@ -559,7 +559,8 @@
   npm install -g @mermaid-js/mermaid-cli
 
   brew の提供は no longer supported"
-  :ensure t)
+  :ensure t
+  :mode "\\.mmdc\\'")
 
 (leaf nerd-icons-corfu
   :ensure t

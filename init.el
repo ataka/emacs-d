@@ -478,6 +478,10 @@
 (leaf git-gutter
   :doc "Git の変更差分を Fringe に表示する"
   :ensure t
+  :bind
+  (:goto-map
+   ("h" . git-gutter:next-hunk)
+   ("H" . git-gutter:previous-hunk))
   :custom-face
   (git-gutter:added    . '((t (:background "#40a02b")))) ; catppuccin.latte.green
   (git-gutter:deleted  . '((t (:background "#d20f39")))) ; catppuccin.latte.red

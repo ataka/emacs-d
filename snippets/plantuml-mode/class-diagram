@@ -6,6 +6,13 @@
 ' ~ package private (internal)
 ' + public
 
+' <|-- Extension (Specialization of a class in a hierarchy)
+' <|.. Implementation (Realization of an interface by a class)
+' *-- Composition (The part cannot exist without the whole)
+' o-- Aggregation (The part can exist independently of the whole)
+' --> Dependency (The object uses another object)
+' ..> Dependency (A weaker fform of dependency)
+
 ' class StructName << (S,#FF7700) >>
 
 @startuml

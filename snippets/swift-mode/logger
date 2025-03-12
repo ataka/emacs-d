@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: logger
+# key: sl
+# --
+import OSLog
+
+public enum MyLogger {
+    static let cat: os.Logger = .init(subsystem: "com.chatwork.MaunaLoa", category: "$0")
+    // MyLogger.cat.debug("text in \(#function)")
+}

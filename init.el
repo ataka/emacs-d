@@ -396,11 +396,17 @@
                                           ("chatwork\\.com" . chatwork-mode))))
 
 (leaf blamer
-  :doc "Git Blame をカレントラインに表示する"
+  :doc "Git Blame をカレントラインに表示する
+
+- `M-x blamer-show-commit-info`: commit info を表示する
+- `M-x blamer-show-posframe-commit-info`: commit info を posframe で表示する"
   :ensure t
+  :bind
+  (:mode-specific-map
+   ("b" . blamer-show-commit-info))
   :custom
   (blamer-max-commit-message-length . 80) ; 30
-  (blamer-idle-time . 2.0)
+  (blamer-idle-time . 4.0)
   :config
   (global-blamer-mode 1)
 )

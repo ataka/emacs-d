@@ -511,6 +511,22 @@
   :custom
   (indent-bars-width-frac . 0.1)) ; default 0.25
 
+(leaf jira
+  :doc "JIRA 用のパッケージ
+
+https://github.com/unmonoqueteclea/jira.el
+v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん?
+"
+  :ensure t
+  :custom
+  `(jira-base-url . ,(getenv "JIRA_BASE_URL"))
+  (jira-api-version . 3)
+  :config
+  (require 'auth-source)
+  (setq jira-username (car (auth-source-user-and-password "jira.com"))
+        jira-token    (auth-source-pick-first-password :host "jira.com"))
+)
+
 (leaf just-ts-mode
   :mode ("[Jj]ustfile\\'" . just-ts-mode)
   :ensure t)

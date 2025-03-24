@@ -216,9 +216,47 @@
 
   ;; Ruby
   ;;
+  ;; # Solargraph
+  ;;
   ;; $ gem install solargraph
+  ;;
+  ;; ## Gemfile を使う場合
+  ;;
+  ;; Gemfile.local で solargraph と yard をインストールする
+  ;; ```ruby
+  ;; eval_gemfile "Gemfile"
+  ;; gem 'solargraph'
+  ;; ```
+  ;;
+  ;; bundle install して、yard を使ってドキュメントを生成する
+  ;; ```
+  ;; BUNDLE_GEMFILE=Gemfile.local bundle install
+  ;; BUNDLE_GEMFILE=Gemfile.local bundle exec yard gems
+  ;; ```
+  ;;
+  ;; Emacs で BUNDLE_GEMFILE を設定する
+  ;; ```
+  ;; (setenv "BUNDLE_GEMFILE" (expand-file-name "Gemfile.local" "~/project/YOUR_PROJECT"))
+  ;; ```
+  ;;
+  ;; .dir-locals.el に次の一行を入れる
+  ;; ```ruby
+  ;; ((ruby-base-mode . ((eglot-server-programs . ((ruby-base-mode "bundle" "exec" "solargraph" "socket" "--port" :autoport))))))
+  ;; ```
+  ;;
+  ;; # Ruby-LSP
+  ;;
+  ;; $ gem install ruby-lsp
+  ;;
+  ;; Ruby-LSP と Eglot の組み合わせで動かすことができませんでした。
+  ;; 解決策が分かったら書きます。
+
   (add-hook 'ruby-mode-hook 'eglot-ensure)
   (add-hook 'ruby-ts-mode-hook 'eglot-ensure)
+
+  (defun my-set-bundle-gemfile ()
+    (interactive)
+    (setenv "BUNDLE_GEMFILE" (expand-file-name "Gemfile.local" ".")))
 
   ;; Swift
   (add-hook 'swift-mode-hook #'eglot-ensure)

@@ -534,6 +534,10 @@
   (global-git-gutter-mode 1)
 )
 
+(leaf git-link
+  :doc "GitHub/BitBucket/GitLab URL を取得する"
+  :ensure t)
+
 (leaf gnuplot
   :ensure t
   :mode ("\\.plt\\'" . gnuplot-mode))

@@ -744,6 +744,9 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
   :init (vertico-mode 1)
   :custom ((vertico-cycle . t)))
 
+(leaf vterm
+  :ensure t)
+
 (leaf wgrep
   :ensure t)
 

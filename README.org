@@ -1,0 +1,114 @@
+#+startup: num
+
+* GNU Emacs のインストール
+
+** Repository のクローン
+
+初回は、最新のコミットのみ shallow clone します。
+
+
+#+begin_src zsh
+  git clone --depth 1 git://git.sv.gnu.org/emacs.git
+#+end_src
+
+2 回目以降は、 =pull= します。
+
+#+begin_src zsh
+  git pull origin master
+#+end_src
+
+** ビルド用ディレクトリーの作成
+
+ビルドは数か月に 1 度しか行わないので、ビルド毎に worktree を作成します。
+
+#+begin_src zsh
+  git worktree add ../emacs-build-$(date +'%F') -b build/$(date +'%F')
+#+end_src
+
+worktree を作成したら、 =cd= しておきます。
+
+#+begin_src zsh
+  cd ../emacs-build-$(date +'%F')
+#+end_src
+
+** ビルドに必要な package のインストール
+
+#+begin_example zsh
+  # for Build
+  brew install autoconf
+  brew install automake
+
+  # Native Compiler
+  brew install gcc
+  brew install libgccjit
+
+  brew install gmp
+
+  # GNU TLS
+  brew install gnutls
+  brew install pkgconfig
+
+  # Tree-Sitter
+  brew install tree-sitter
+
+  # Makeinfo
+  brew install texinfo
+
+  # Mail
+  brew install mailutils
+
+  # Image (SVG, WebP)
+  brew install librsvg
+  brew install webp
+#+end_example
+
+- gnutls のライブラリー・パスを探すために pkgconfig が利用されます
+
+** ビルド
+
+#+begin_src
+  ./autogen.sh
+  ./configure --without-xim --with-xwidgets
+  make
+  make install
+#+end_src
+
+* パッケージ
+
+** AI 関連
+
+*** [[https://github.com/copilot-emacs/copilot.el][copilot.el]]
+
+**** 初期設定
+
+まず Copilot 用の Language Server をインストールします。
+
+=M-x copilot-install-server=
+
+次に GitHub にログインします。
+
+=M-x copilot-login=
+
+**** 利用方法
+
+=M-x copilot-mode= で Copilot-mode をオンにします。
+
+*** [[https://github.com/chep/copilot-chat.el][copilot-chat.el]]
+
+*** [[https://github.com/xenodium/chatgpt-shell][chatgpt-shell]]
+
+* メモ
+
+** Intsa360 Link Controller とのキーバインド競合
+
+Insta360 Link Controller アプリのホットキーが次のキーを上書きしていて、使うことができません。
+
+- =M-d=
+- =M-e=
+- =M-m=
+- =M-n=
+- =M-r=
+- =M-t=
+- =M-w=
+
+同アプリで一度各種カメラの設定を終えた後、アプリ起動を止めることで、とりあえず問題を回避しています。

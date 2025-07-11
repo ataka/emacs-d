@@ -1078,7 +1078,7 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
            ;; THIN BACKSLASH (SS12)
            "\\\\"
            )))
-    (ligature-set-ligatures '(prog-mode markdown-mode org-mode nxml-mode) monolisa-ligatures))
+    (ligature-set-ligatures '(fundamental-mode prog-mode markdown-mode org-mode nxml-mode) monolisa-ligatures))
   (global-ligature-mode t)
 )
 

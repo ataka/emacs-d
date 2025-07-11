@@ -1,3 +1,4 @@
+
 ;;;; Emacs の設定 --- 安宅正之 (Masayuki Ataka)  -*- lexical-binding: t; -*-
 ;; Since: 1998-09-??
 ;; Git: 2021-12-28 (Tue)
@@ -173,8 +174,9 @@
   :emacs>= 30.1
   :custom
   (completion-preview-minimum-symbol-length . 2)
-  :config
-  (global-completion-preview-mode 1)
+  ; copilot.el の候補と競合するので利用を控えます
+  ; :config
+  ; (global-completion-preview-mode 1)
 )
 
 (leaf cus-edit
@@ -312,6 +314,11 @@
 (leaf ox-md
   :after org
   :require t)
+
+(leaf ruby-mode
+  :custom
+  (ruby-align-chained-calls . t)
+)
 
 (leaf tab-bar
   :doc "タブバーを表示する
@@ -451,6 +458,12 @@
   (global-blamer-mode 1)
 )
 
+(leaf chatgpt-shell
+  :doc "Multi LLM クライアント"
+  :ensure t
+  :custom
+  (chatgpt-shell-perplexity-key . (lambda () (auth-source-pick-first-password :host "api.perplexity.com"))))
+
 (leaf clmemo
   :ensure t
   :bind (("C-x M" . clmemo))
@@ -474,6 +487,20 @@
   :bind
   ("C-c b" . consult-buffer)
 )
+
+(leaf copilot
+  :doc "GitHub Copilot の補完機能を使う"
+  :ensure t
+  :bind (:copilot-completion-map
+         ("C-e" . copilot-accept-completion)
+         ("M-n" . copilot-next-completion)
+         ("M-p" . copilot-previous-completion)))
+
+(leaf copilot-chat
+  :doc "GitHub Copilot のチャット機能を使う"
+  :ensure t
+  :custom
+  (copilot-chat-frontend . 'markdown))
 
 (leaf corfu
   :ensure t

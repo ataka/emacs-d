@@ -669,11 +669,12 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
 
 (leaf plantuml-mode
   :ensure t
-  :custom ((plantuml-indent-level . 2)
-           (plantuml-executable-args . '("-headless" "-Pteoz=true"))
-           (plantuml-executable-path . "/opt/homebrew/bin/plantuml")
-           (plantuml-default-exec-mode . 'executable)
-           (plantuml-output-type . "png"))
+  :custom
+  (plantuml-indent-level . 2)
+  (plantuml-executable-args . '("-headless" "-Pteoz=true"))
+  (plantuml-executable-path . "/opt/homebrew/bin/plantuml")
+  (plantuml-default-exec-mode . 'executable)
+  (plantuml-output-type . "png")
 )
 
 (leaf projectile

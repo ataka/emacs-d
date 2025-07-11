@@ -746,6 +746,7 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
         '(;; tree-sitter official
           (bash "https://github.com/tree-sitter/tree-sitter-bash")
           (json "https://github.com/tree-sitter/tree-sitter-json")
+          (php  "https://github.com/tree-sitter/tree-sitter-php" "master" "php/src")
           (ruby "https://github.com/tree-sitter/tree-sitter-ruby")
           ;; user based
           (mermaid "https://github.com/monaqa/tree-sitter-mermaid")

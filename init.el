@@ -1010,7 +1010,10 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
   )
   ;; SF Symbols
   (set-fontset-font t nil "SF Pro Display" nil 'append)
+  ;; 変体かな
+  (set-fontset-font t nil "Noto Serif Hentaigana" nil 'append)
   (add-to-list 'face-font-rescale-alist `("BIZ UDGothic" . ,(/ 150.0 120))) ; 1.25
+  (add-to-list 'face-font-rescale-alist `("Noto Serif Hentaigana" . ,(/ 150.0 120))) ; testing...
 
   (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")
   (add-to-list 'face-font-rescale-alist `("JetBrainsMono.*" . ,(/ 130.0 120))) ; 1.083...3

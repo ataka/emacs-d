@@ -545,6 +545,9 @@
 (leaf edit-indirect
   :ensure t)
 
+(leaf eat
+  :ensure t)
+
 (leaf fcopy
   :ensure t
   :bind (("C-c k" . fcopy)))

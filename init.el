@@ -1,4 +1,3 @@
-
 ;;;; Emacs の設定 --- 安宅正之 (Masayuki Ataka)  -*- lexical-binding: t; -*-
 ;; Since: 1998-09-??
 ;; Git: 2021-12-28 (Tue)
@@ -14,6 +13,7 @@
 ;;
 ;; Edit Options
 ;;
+(set-frame-parameter nil 'alpha '(100 . 90))
 (tool-bar-mode -1)
 (column-number-mode t)
 ; バックアップ・ファイル `*~` を作らない

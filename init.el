@@ -398,6 +398,10 @@
   :when (file-exists-p "~/project/logseq")
   :load-path `,(expand-file-name "logseq" "~/project")
   :commands logseq-markdown-mode
+  :bind
+  (:logseq-markdown-mode-map
+   ("TAB" . logseq-markdown-indent-block)
+   ("S-TAB" . logseq-markdown-outdent-block))
   :config
 
   ;; Logseq Token

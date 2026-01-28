@@ -194,7 +194,8 @@
   ;; -h : ファイルサイズを K,M を使って表示する
   ;; -g : オーナー情報を表示しない
   ;; -o : グループ情報を表示しない
-  (dired-listing-switches . "-lahgo"))
+  (dired-listing-switches . "-lahgo")
+  (dired-mouse-drag-files . t))
 
 (leaf editorconfig
   :config

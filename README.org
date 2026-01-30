@@ -6,9 +6,8 @@
 
 初回は、最新のコミットのみ shallow clone します。
 
-
 #+begin_src zsh
-  git clone --depth 1 git://git.sv.gnu.org/emacs.git
+  git clone --depth 1 git://git.sv.gnu.org/emacs.git emacs-$(date +'%F')
 #+end_src
 
 2 回目以降は、 =pull= します。
@@ -28,7 +27,10 @@
 worktree を作成したら、 =cd= しておきます。
 
 #+begin_src zsh
-  cd ../emacs-build-$(date +'%F')
+  cd ..
+  rm emacs-build
+  ln -s emacs-build-$(date +'%F') emacs-build
+  cd ../emacs-build
 #+end_src
 
 ** ビルドに必要な package のインストール

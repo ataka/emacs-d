@@ -868,17 +868,17 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
                                         ;	     (set-tcode-mode-key "]" 'tcode-mazegaki-show-yomi-region))
 
              (defun my/tcode-set-cursor-color ()
-               (let ((mac-tcode-p (= 0 (call-process-shell-command "defaults read ~/Library/Preferences/com.apple.HIToolbox.plist AppleSelectedInputSources | grep -q MacTcode")))
-                     (tcode-mode-p tcode-mode))
+               (let ((tcode-mode-p tcode-mode))
                  (cond
-                  ((and mac-tcode-p tcode-mode-p) (set-cursor-color "red"))
-                  (mac-tcode-p                    (set-cursor-color "orange"))
-                  (tcode-mode-p                   (set-cursor-color "#50fa7b"))
-                  (t                              (set-cursor-color "black"))))
+                  (tcode-mode-p (set-cursor-color "#50fa7b")) 
+                  (t            (set-cursor-color "black"))))
                )
 
              (add-function :after after-focus-change-function #'my/tcode-set-cursor-color)
              (add-hook 'tcode-toggle-hook #'my/tcode-set-cursor-color)
+             (add-hook 'minibuffer-mode-hook #'my/tcode-set-cursor-color)
+             ;; 下記のコードでは minibuffer 脱出時にカーソルの色が変わりません。理由は不明です。
+             ;; (add-hook 'minibuffer-exit-hook #'my/tcode-set-cursor-color)
 	         ))
 
 (setq tcode-default-input-method "japanese-TT-Code")

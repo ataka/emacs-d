@@ -886,10 +886,12 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
                                         ;	     (set-tcode-mode-key "]" 'tcode-mazegaki-show-yomi-region))
 
              (defun my/tcode-set-cursor-color ()
-               (let ((tcode-mode-p tcode-mode))
+               (let ((tcode-mode-p tcode-mode)
+                     (hl-line-mode-p (and (boundp 'hl-line-mode) hl-line-mode)))
                  (cond
-                  (tcode-mode-p (set-cursor-color "#50fa7b")) 
-                  (t            (set-cursor-color "black"))))
+                  ((and tcode-mode-p hl-line-mode-p) (set-cursor-color "#d20f39")) ; catppuccin.latte.red
+                  (tcode-mode-p                      (set-cursor-color "#40a02b")) ; catppuccin.latte.green
+                  (t                                 (set-cursor-color "black"))))
                )
 
              (add-function :after after-focus-change-function #'my/tcode-set-cursor-color)

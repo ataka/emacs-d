@@ -915,10 +915,6 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
 	       (tcode-set-action-to-table '(27 9) "攵")
 	       (tcode-set-action-to-table '(28 9) "斤")
 	       (tcode-set-action-to-table '(29 9) "虍")
-
-           ;; tcode-minor-mode-map を使うべき?
-           (global-set-key (kbd "C-S-u") 'tcode-bushu-begin-conversion)    ; Home Row Mods との組み合わせにより S-jf で部首変換
-           (global-set-key (kbd "C-S-h") 'tcode-mazegaki-begin-conversion) ; Home Row Mods との組み合わせにより S-fj で交ぜ書き変換
 	       )))
 
 ;; T-Code extended zap to char.

@@ -282,6 +282,22 @@
   (image-auto-resize . t)
 )
 
+(leaf jiraid
+  :when (file-exists-p "~/project/jiraid")
+  :load-path `,(expand-file-name "jiraid" "~/project")
+  :commands jiraid-add-overlay-buffer
+  :config
+
+  (when (file-exists-p "./jiraid-config.el")
+    (load-file "./jiraid-config.el"))
+
+  (setq jiraid-overlay-function
+        (lambda (id title)
+          (if (assoc-string id (logseq--page-names))
+              (format "* %s" title)
+            (format "  %s" title))))
+)
+
 (leaf lua-ts-mode
   :mode "\\.lua\\'"
   :custom

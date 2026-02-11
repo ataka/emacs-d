@@ -496,6 +496,14 @@
   (claude-code-ide-terminal-backend . 'vterm)
   :config
   (claude-code-ide-emacs-tools-setup)
+
+  (defun my/vterm-copy-mode-cursor-fix ()
+    "コピーモードでカーソルを表示する"
+    (if vterm-copy-mode
+        (setq-local cursor-type 'box)
+      (setq-local cursor-type nil)))
+
+  (add-hook 'vterm-copy-mode-hook #'my/vterm-copy-mode-cursor-fix)
 )
 
 (leaf consult
@@ -531,6 +539,16 @@
   (corfu-cycle . t)
   (corfu-on-exact-match . nil)
   (corfu-popupinfo-delay . '(1.0 . 0.5))
+  ;; Emacs 30 以降; Ispell の補完関数を無効化
+  (text-mode-ispell-word-completion . nil)
+
+  :config
+  ;; macOS で child frame を閉じる際にフォーカスが別アプリに移る問題のワークアラウンド
+  ;; ref. https://github.com/d12frosted/homebrew-emacs-plus/issues/119
+  (advice-add 'corfu-quit :after
+              (lambda (&rest _)
+                (when (frame-live-p (selected-frame))
+                  (x-focus-frame (selected-frame)))))
 )
 
 (leaf diredfl

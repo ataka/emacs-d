@@ -493,7 +493,7 @@
   :bind
   ("C-c C-'" . claude-code-ide-menu)
   :custom
-  (claude-code-ide-terminal-backend . 'eat)
+  (claude-code-ide-terminal-backend . 'vterm)
   :config
   (claude-code-ide-emacs-tools-setup)
 )

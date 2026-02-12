@@ -454,6 +454,9 @@
 ;; Post-installed Packages
 ;;
 
+(leaf adoc-mode
+  :ensure t)
+
 (leaf atomic-chrome
   :doc "GhostText と併用してブラウザーのテキストエリアの編集を Emacs から行なう
 

@@ -286,6 +286,8 @@
   :when (file-exists-p "~/project/jiraid")
   :load-path `,(expand-file-name "jiraid" "~/project")
   :commands jiraid-add-overlay-buffer
+  :bind
+  ("C-c j" . 'jiraid-add-overlay-buffer)
   :config
 
   (when (file-exists-p "./jiraid-config.el")

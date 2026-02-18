@@ -417,10 +417,6 @@
   :when (file-exists-p "~/project/logseq")
   :load-path `,(expand-file-name "logseq" "~/project")
   :commands logseq-markdown-mode
-  :bind
-  (:logseq-markdown-mode-map
-   ("TAB" . logseq-markdown-indent-block)
-   ("S-TAB" . logseq-markdown-outdent-block))
   :config
 
   ;; Logseq Token
@@ -437,6 +433,22 @@
                       :weight 'bold)
   (set-face-attribute 'markdown-link-face nil
                       :underline nil)
+
+  (defun logseq-markdown-tab-command ()
+    "Try to expand a YASnippet snippet, otherwise indent block."
+    (interactive)
+    (unless (and (bound-and-true-p yas-minor-mode)
+                 (let ((yas-fallback-behavior 'return-nil))
+                   (yas-expand)))
+      (logseq-markdown-indent-block)))
+
+  (add-hook 'logseq-markdown-mode-hook
+            (lambda ()
+              (let ((map (make-sparse-keymap)))
+                (define-key map (kbd "<tab>") #'logseq-markdown-tab-command)
+                (define-key map (kbd "<S-tab>") #'logseq-markdown-outdent-block)
+                (push (cons 'outline-minor-mode map)
+                      minor-mode-overriding-map-alist))))
 
   (add-hook 'logseq-markdown-mode-hook
             (lambda ()

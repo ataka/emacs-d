@@ -287,11 +287,11 @@
   :load-path `,(expand-file-name "jiraid" "~/project")
   :commands jiraid-add-overlay-buffer
   :bind
-  ("C-c j" . 'jiraid-add-overlay-buffer)
+  ("C-c j" . jiraid-add-overlay-buffer)
   :config
 
-  (when (file-exists-p "./jiraid-config.el")
-    (load-file "./jiraid-config.el"))
+  (when (file-exists-p (expand-file-name "jiraid-config.el" user-emacs-directory))
+    (load-file (expand-file-name "jiraid-config.el" user-emacs-directory)))
 
   (setq jiraid-overlay-function
         (lambda (id title)

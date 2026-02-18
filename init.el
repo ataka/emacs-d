@@ -307,8 +307,8 @@
 )
 
 (leaf nxml
-  :bind (("C-c C-e" . 'my-nxml-insert-tag)
-         ("C-c C-p" . 'my-nxml-insert-paragraph))
+  :bind (("C-c C-e" . my-nxml-insert-tag)
+         ("C-c C-p" . my-nxml-insert-paragraph))
   :init
   (defun my-nxml-insert-tag ()
     (interactive)

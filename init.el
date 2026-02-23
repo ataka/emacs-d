@@ -469,6 +469,11 @@
 (leaf adoc-mode
   :ensure t)
 
+(leaf agent-shell
+  :doc "Emacs 内から Agent Client Protocol を通じて各種 LLM にアクセスする"
+  :ensure t
+)
+
 (leaf atomic-chrome
   :doc "GhostText と併用してブラウザーのテキストエリアの編集を Emacs から行なう
 

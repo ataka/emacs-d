@@ -683,7 +683,16 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
 
 (leaf magit
   :ensure t
-  :bind (("C-c v" . magit-status)))
+  :bind (("C-c v" . magit-status))
+  :config
+  (defun my/magit-log-head-other-window ()
+    (interactive)
+    (let ((win (selected-window)))
+      (other-window 1)
+      (split-window-below)
+      (magit-log-head)
+      (select-window win)))
+)
 
 (leaf magit-delta
   :doc "magit-delta は line-numbers や side-by-side と (まだ) 一緒には動かないのでケアが必要です

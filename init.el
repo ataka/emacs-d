@@ -1092,64 +1092,68 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
 
 (setq my-font-style 'udev-gothic)
 (setq my-font-style 'monolisa)
-(cond
- ((eq my-font-style 'udev-gothic)
-  ;; UDEV Gothic NFLG 2.0 is available at https://github.com/yuru7/udev-gothic
-  (set-face-attribute 'default nil :family "UDEV Gothic NFLG" :height 120)
-  (set-fontset-font t 'unicode (font-spec :family "UDEV Gothic NFLG") nil 'append)
+;; TTY モードではフォント管理は Emacs ではなくターミナルエミュレーターが行うので、
+;; ここでは Graphic モードの設定のみを行います
+(when (display-graphic-p)
+  (cond
+   ((eq my-font-style 'udev-gothic)
+    ;; UDEV Gothic NFLG 2.0 is available at https://github.com/yuru7/udev-gothic
+    (set-face-attribute 'default nil :family "UDEV Gothic NFLG" :height 120)
+    (set-fontset-font t 'unicode (font-spec :family "UDEV Gothic NFLG") nil 'append)
 
-  ;; BIZ UDGothic is installed to macOS by default
-  (set-face-attribute 'fixed-pitch nil :family "BIZ UDGothic")
+    ;; BIZ UDGothic is installed to macOS by default
+    (set-face-attribute 'fixed-pitch nil :family "BIZ UDGothic")
 
-  ;; BIZ UDPGothic is available at https://fonts.google.com/specimen/BIZ+UDPGothic
-  (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
-  )
+    ;; BIZ UDPGothic is available at https://fonts.google.com/specimen/BIZ+UDPGothic
+    (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
+    )
 
- ((eq my-font-style 'monolisa)
-  (set-face-attribute 'default nil :family "MonoLisa r1" :height 120)
-  (set-fontset-font t 'japanese-jisx0213.2004-1 (font-spec :family "BIZ UDGothic") nil 'append)
-  (let ((ja-font (font-spec :family "BIZ UDGothic")))
-    (set-fontset-font t #x2025 ja-font) ; ‥
-    (set-fontset-font t #x2026 ja-font) ; …
-    (set-fontset-font t #x203b ja-font) ; ※
-    (set-fontset-font t #x25a0 ja-font) ; ■
-    (set-fontset-font t #x25a1 ja-font) ; □
-    (set-fontset-font t #x25b2 ja-font) ; ▲
-    (set-fontset-font t #x25b3 ja-font) ; △
-    (set-fontset-font t #x25bc ja-font) ; ▼
-    (set-fontset-font t #x25bd ja-font) ; ▽
-    (set-fontset-font t #x25c6 ja-font) ; ◆
-    (set-fontset-font t #x25c7 ja-font) ; ◇
-    (set-fontset-font t #x25cb ja-font) ; ○
-    (set-fontset-font t #x25ce ja-font) ; ◎
-    (set-fontset-font t #x25cf ja-font) ; ●
-    (set-fontset-font t #x2605 ja-font) ; ★
-    (set-fontset-font t #x2606 ja-font) ; ☆
-  )
-  ;; SF Symbols
-  (set-fontset-font t nil "SF Pro Display" nil 'append)
-  ;; 変体かな
-  (set-fontset-font t nil "Noto Serif Hentaigana" nil 'append)
-  (add-to-list 'face-font-rescale-alist `("BIZ UDGothic" . ,(/ 150.0 120))) ; 1.25
-  (add-to-list 'face-font-rescale-alist `("Noto Serif Hentaigana" . ,(/ 150.0 120))) ; testing...
+   ((eq my-font-style 'monolisa)
+    (set-face-attribute 'default nil :family "MonoLisa r1" :height 120)
+    (set-fontset-font t 'japanese-jisx0213.2004-1 (font-spec :family "BIZ UDGothic") nil 'append)
+    (let ((ja-font (font-spec :family "BIZ UDGothic")))
+      (set-fontset-font t #x2025 ja-font) ; ‥
+      (set-fontset-font t #x2026 ja-font) ; …
+      (set-fontset-font t #x203b ja-font) ; ※
+      (set-fontset-font t #x25a0 ja-font) ; ■
+      (set-fontset-font t #x25a1 ja-font) ; □
+      (set-fontset-font t #x25b2 ja-font) ; ▲
+      (set-fontset-font t #x25b3 ja-font) ; △
+      (set-fontset-font t #x25bc ja-font) ; ▼
+      (set-fontset-font t #x25bd ja-font) ; ▽
+      (set-fontset-font t #x25c6 ja-font) ; ◆
+      (set-fontset-font t #x25c7 ja-font) ; ◇
+      (set-fontset-font t #x25cb ja-font) ; ○
+      (set-fontset-font t #x25ce ja-font) ; ◎
+      (set-fontset-font t #x25cf ja-font) ; ●
+      (set-fontset-font t #x2605 ja-font) ; ★
+      (set-fontset-font t #x2606 ja-font) ; ☆
+      )
+    ;; SF Symbols
+    (set-fontset-font t nil "SF Pro Display" nil 'append)
+    ;; 変体かな
+    (set-fontset-font t nil "Noto Serif Hentaigana" nil 'append)
+    (add-to-list 'face-font-rescale-alist `("BIZ UDGothic" . ,(/ 150.0 120))) ; 1.25
+    (add-to-list 'face-font-rescale-alist `("Noto Serif Hentaigana" . ,(/ 150.0 120))) ; testing...
 
-  (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")
-  (add-to-list 'face-font-rescale-alist `("JetBrainsMono.*" . ,(/ 130.0 120))) ; 1.083...3
+    (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")
+    (add-to-list 'face-font-rescale-alist `("JetBrainsMono.*" . ,(/ 130.0 120))) ; 1.083...3
 
-  (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
+    (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
 
-  (nerd-icons-set-font)
-  )
+    (nerd-icons-set-font)
+    )
 
- (t
-  (message "No font settings")
-  )
+   (t
+    (message "No font settings")
+    )
+   )
+
+  ;; Victor Mono is available at https://rubjo.github.io/victor-mono/
+  ;; Hiragino Maru Gothic ProN is installed to macOS by default
+  (create-fontset-from-ascii-font "VictorMono Nerd Font Mono" nil "my_header")
+  (set-fontset-font "fontset-my_header" 'unicode "Hiragino Maru Gothic ProN" nil 'append)
 )
-
-;; Victor Mono is available at https://rubjo.github.io/victor-mono/
-;; Hiragino Maru Gothic ProN is installed to macOS by default
-(create-fontset-from-ascii-font "VictorMono Nerd Font Mono" nil "my_header")
-(set-fontset-font "fontset-my_header" 'unicode "Hiragino Maru Gothic ProN" nil 'append)
 
 (leaf ligature
   :doc "リガチャを実現させる"

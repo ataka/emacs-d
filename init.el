@@ -190,12 +190,12 @@
 
 (leaf dired
   :custom
-  ;; -l : 必須オプション; 策細情報を表示する
+  ;; -l : 必須オプション; 詳細情報を表示する
   ;; -a : 隠しファイルも表示する
   ;; -h : ファイルサイズを K,M を使って表示する
   ;; -g : オーナー情報を表示しない
   ;; -o : グループ情報を表示しない
-  (dired-listing-switches . "-lahgo")
+  (dired-listing-switches . `(,@(if (executable-find "gls") "-lgo --almost-all --group-directories-first --human-readable --time-style=long-iso" "-lahgo")))
   (dired-mouse-drag-files . t))
 
 (leaf editorconfig

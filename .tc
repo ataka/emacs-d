@@ -1,5 +1,5 @@
 ;;; -*- mode: emacs-lisp; lexical-binding: t; -*- This file is automatically created
-(setq tcode-data-directory (expand-file-name ".emacs.d/tcode/"))
+(setq tcode-data-directory (expand-file-name "tcode/" "~/.emacs.d/"))
 (setq tcode-default-input-method "japanese-TT-Code")
 (setq tcode-key-layout "dvorak")
 

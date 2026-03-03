@@ -30,6 +30,7 @@
 ;;
 (global-set-key [home] 'beginning-of-buffer)
 (global-set-key [end]  'end-of-buffer)
+(global-set-key (kbd "M-o") 'other-window)
 (global-unset-key "\C-z")
 (global-unset-key "\C-x\C-z")
 (global-unset-key (kbd "s-h")) ; Unset ns-do-hide-emacs

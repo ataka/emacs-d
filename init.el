@@ -941,6 +941,17 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
                   (t                                 (set-cursor-color "black"))))
                )
 
+             (when (executable-find "macism")
+               (defun my/macTcode-toggle ()
+                 (interactive)
+                 (let ((current-source (with-temp-buffer
+                                        (call-process "macism" nil t nil)
+                                        (string-trim (buffer-string)))))
+                   (when (string-equal current-source "jp.mad-p.inputmethod.MacTcode")
+                     (call-process "macism" nil nil nil "com.apple.keylayout.ABC"))))
+               (add-function :after after-focus-change-function #'my/macTcode-toggle)
+             )
+
              (add-function :after after-focus-change-function #'my/tcode-set-cursor-color)
              (add-hook 'tcode-toggle-hook #'my/tcode-set-cursor-color)
              (add-hook 'minibuffer-mode-hook #'my/tcode-set-cursor-color)

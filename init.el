@@ -30,11 +30,26 @@
 ;;
 (global-set-key [home] 'beginning-of-buffer)
 (global-set-key [end]  'end-of-buffer)
-(global-set-key (kbd "M-o") 'other-window)
 (global-unset-key "\C-z")
 (global-unset-key "\C-x\C-z")
 (global-unset-key (kbd "s-h")) ; Unset ns-do-hide-emacs
 (global-unset-key (kbd "s-H")) ; Unset ns-do-hide-others
+(global-unset-key (kbd "s-p")) ; Unset ns-print-buffer
+
+;; 2nd Home Row Mods -- HYPER and SUPER
+(when (boundp 'ns-right-option-modifier)
+  (setq ns-right-option-modifier 'hyper)
+  (setq ns-right-control-modifier 'super)
+  ;; Hyper
+  (global-set-key (kbd "H-o") 'other-window) ; C-x o
+  (global-set-key (kbd "H-s-o") 'other-window-backward) ; C-x O
+  ;; Super
+  (when (fboundp 'window-layout-rotate-clockwise) ; Introduced in Emacs 31
+    (global-set-key (kbd "s-r") 'rotate-windows)      ; C-x w o ->
+    (global-set-key (kbd "s-R") 'rotate-windows-back) ; C-x w o <-
+    (global-set-key (kbd "H-s-r") 'window-layout-rotate-clockwise)  ; C-x w r <-
+    (global-set-key (kbd "H-s-R") 'window-layout-rotate-clockwise)) ; C-x w r ->
+  )
 
 ;; C-h prefix
 (define-key help-map "/" 'ispell-complete-word)

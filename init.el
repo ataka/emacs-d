@@ -511,11 +511,10 @@
   :bind
   (:mode-specific-map
    ("b" . blamer-show-commit-info))
+  :global-minor-mode global-blamer-mode
   :custom
   (blamer-max-commit-message-length . 80) ; 30
   (blamer-idle-time . 4.0)
-  :config
-  (global-blamer-mode 1)
 )
 
 (leaf chatgpt-shell

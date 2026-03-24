@@ -649,8 +649,7 @@
   (git-gutter:added    . '((t (:background "#40a02b")))) ; catppuccin.latte.green
   (git-gutter:deleted  . '((t (:background "#d20f39")))) ; catppuccin.latte.red
   (git-gutter:modified . '((t (:background "#df8e1d")))) ; catppuccin.latte.yellow
-  :config
-  (global-git-gutter-mode 1)
+  :global-minor-mode global-git-gutter-mode
 )
 
 (leaf git-link

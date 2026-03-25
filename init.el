@@ -458,6 +458,25 @@
                    (yas-expand)))
       (logseq-markdown-indent-block)))
 
+  (defun my/logseq-mark-section ()
+    (interactive)
+    (let ((section-regexp "^\t- ## ")
+          start end)
+      (save-excursion
+        (progn
+          (re-search-backward section-regexp nil t)
+          (forward-line)
+          (setq start (point)))
+        (progn
+          (or (re-search-forward "^- " nil t)
+              (re-search-forward section-regexp nil t)
+              (goto-char (point-max)))
+          (beginning-of-line)
+          (forward-char -1)
+          (setq end (point))))
+      (push-mark start nil t)
+      (goto-char end)))
+
   (add-hook 'logseq-markdown-mode-hook
             (lambda ()
               (let ((map (make-sparse-keymap)))

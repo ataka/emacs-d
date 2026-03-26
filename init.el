@@ -821,6 +821,9 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
   (plantuml-output-type . "png")
 )
 
+(leaf protobuf-ts-mode
+  :ensure t)
+
 (leaf projectile
   :ensure t
   :init (projectile-mode +1)
@@ -899,6 +902,7 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
           (mermaid "https://github.com/monaqa/tree-sitter-mermaid")
           (nu   "https://github.com/nushell/tree-sitter-nu")
           (lua  "https://github.com/tree-sitter-grammars/tree-sitter-lua")
+          (proto "https://github.com/mitchellh/tree-sitter-proto")
           (toml "https://github.com/tree-sitter-grammars/tree-sitter-toml")
           (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml")
           (just "https://github.com/IndianBoy42/tree-sitter-just")

@@ -37,6 +37,9 @@
 (global-unset-key (kbd "s-p")) ; Unset ns-print-buffer
 
 ;; 2nd Home Row Mods -- HYPER and SUPER
+;;
+;; Cmd Hyp Sup Alt Ctl  Ctl Alt Sup Hyp Cmd
+;; Cmd Sft Alt Ctl          Ctl Alt Sft Cmd
 (when (boundp 'ns-right-option-modifier)
   (setq ns-right-option-modifier 'hyper)
   (setq ns-right-control-modifier 'super)
@@ -363,11 +366,41 @@
 - C-S-TAB : 前のタブへ移動する
 - C-u ARG M-x tab-bar-move-to : タブを ARG へ動かす"
   :custom-face
-  (tab-bar-tab          . '((t (:foreground "black"   :background "white" :box nil))))
-  (tab-bar-tab-inactive . '((t (:foreground "#4c4f69" :background "#ccd0da")))) ; Catppuccin.Latte.{text, surface0}
+  (tab-bar-tab                . '((t (:foreground "black"   :background "white" :box nil))))
+  (tab-bar-tab-inactive       . '((t (:foreground "#4c4f69" :background "#ccd0da")))) ; Catppuccin.Latte.{text, surface0}
+  (tab-bar-tab-group-current  . '((t (:foreground "white"   :background "#fe640b" :box nil)))) ; Catppuccin.Latte.peach
+  (tab-bar-tab-group-inactive . '((t (:foreground "white" :background "#1e66f5")))) ; Catppuccin.Latte.blue
   :custom
   (tab-bar-new-button-show . nil)
   (tab-bar-close-button-show . nil)
+  (tab-bar-format . '(tab-bar-format-history tab-bar-format-tabs-groups tab-bar-separator tab-bar-format-add-tab))
+  :config
+
+  (defun tab-bar-tab-group-format-fefault (tab _i $optional current-p)
+    (propertize
+     (concat (funcall tab-bar-tab-group-function tab)h)
+     'face (if current-p 'tab-bar-tab-group-current 'tab-bar-tab-group-inactive)))
+
+  ;; Copied from https://www.rahuljuliato.com/posts/emacs-tab-bar-groups
+  (defun my/tab-switch-to-group ()
+    "Prompt for a tab group and switch to its first tab.
+Uses position instead of index field."
+    (interactive)
+    (let* ((tabs (funcall tab-bar-tabs-function)))
+	  (let* ((groups (delete-dups (mapcar (lambda (tab)
+										    (funcall tab-bar-tab-group-function tab))
+										  tabs)))
+		     (group (completing-read "Switch to group: " groups nil t)))
+	    (let ((i 1) (found nil))
+		  (dolist (tab tabs)
+		    (let ((tab-group (funcall tab-bar-tab-group-function tab)))
+			  (when (and (not found)
+					     (string= tab-group group))
+			  (setq found t)
+			  (tab-bar-select-tab i)))
+		  (setq i (1+ i)))))))
+
+  (global-set-key (kbd "C-x t g") #'my/tab-switch-to-group)
 )
 
 (leaf text-mode
@@ -468,8 +501,7 @@
           (forward-line)
           (setq start (point)))
         (progn
-          (or (re-search-forward "^- " nil t)
-              (re-search-forward section-regexp nil t)
+          (or (re-search-forward (concat "^- \\|" section-regexp) nil t)
               (goto-char (point-max)))
           (beginning-of-line)
           (forward-char -1)
@@ -865,7 +897,35 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
   :custom ((vertico-cycle . t)))
 
 (leaf vterm
-  :ensure t)
+  :ensure t
+  :config
+
+  (defun my/toggle-vterm ()
+    "Toggle vterm terminal."
+    (interactive)
+    (let* ((vterm-buffer (get-buffer "*vterm*"))
+           (vterm-window (get-buffer-window "*vterm*"))
+           (current-project-root (or (and (project-current)
+                                          (project-root (project-current)))
+                                     default-directory))
+           (vterm-dir (when vterm-buffer
+                        (with-current-buffer vterm-buffer
+                          default-directory))))
+      (if (and vterm-window (eq (selected-window) vterm-window))
+          (quit-window)
+        (let* ((default-directory current-project-root)
+               (vterm-buf (vterm)))
+          (with-current-buffer vterm-buf))
+;          (evil-insert-state))
+        ;; 現在バッファのプロジェクトが異なるなら、気を利かせてディレクトリ移動する
+        (when (and vterm-dir
+                   (not (string= (file-truename current-project-root)
+                                 (file-truename vterm-dir))))
+          (vterm-send-string (format "cd %s" current-project-root))
+          (vterm-send-return)
+          (with-current-buffer vterm-buffer
+            (setq-local default-directory current-project-root))))))
+)
 
 (leaf wgrep
   :ensure t)

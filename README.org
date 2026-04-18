@@ -68,6 +68,12 @@ worktree を作成したら、 =cd= しておきます。
 
 ** ビルド
 
+see [[https://xenodium.com/no-emacs-frame-refocus-on-macos][No Emacs frame refocus on macOS]] and [[https://github.com/d12frosted/homebrew-emacs-plus/pull/122/changes/71bf246930bfedb337bcc0e21587ccbbb917e5bf][Disable focusing on other frame when closing current one by xenodium · Pull Request #122 · d12frosted/homebrew-emacs-plus]]
+see also [[https://github.com/nikitabobko/AeroSpace/issues/776][0.16.0 causes jumping to another application when Emacs child frame closes · Issue #776 · nikitabobko/AeroSpace]] and [[https://github.com/nikitabobko/AeroSpace/pull/2036][Treat emacs child frames as popups by jperras · Pull Request #2036 · nikitabobko/AeroSpace]]
+
+ただし、この Patch を当てても Aerospace のフォーカス移動問題は解決しませんでした。
+おそらく [[https://github.com/nikitabobko/AeroSpace/pull/2036][Treat emacs child frames as popups by jperras · Pull Request #2036 · nikitabobko/AeroSpace]] が不具合を修正してくれるのではないかと期待しています。
+
 #+begin_src
   ./autogen.sh
   ./configure --without-xim --with-xwidgets

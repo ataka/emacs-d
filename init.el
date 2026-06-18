@@ -167,6 +167,21 @@
     :ensure t))
 
 ;;
+;; Emacs custom settings
+;;
+
+(leaf emacs
+  :doc "Emacs の自分用設定を書く。パッケージ名の emacs はダミー"
+  :bind
+  (:mode-specific-map
+   ("t" . my/insert-current-time))
+  :config
+  (defun my/insert-current-time ()
+    "Insert current time at point."
+    (interactive)
+    (insert (format-time-string "%H:%M"))))
+
+;;
 ;; Pre-installed Packages
 ;;
 

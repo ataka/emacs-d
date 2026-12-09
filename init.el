@@ -1302,8 +1302,9 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
     (set-fontset-font t nil "SF Pro Display" nil 'append)
     ;; 変体かな
     (set-fontset-font t nil "Noto Serif Hentaigana" nil 'append)
+    ;; check width of font with `(string-pixel-width "a")`
     (add-to-list 'face-font-rescale-alist `("BIZ UDGothic" . ,(/ 150.0 120))) ; 1.25
-    (add-to-list 'face-font-rescale-alist `("Noto Serif Hentaigana" . ,(/ 150.0 120))) ; testing...
+    (add-to-list 'face-font-rescale-alist `("Noto Serif Hentaigana" . ,(/ 160.0 120))) ; 1.333...3
 
     (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")
     (add-to-list 'face-font-rescale-alist `("JetBrainsMono.*" . ,(/ 130.0 120))) ; 1.083...3

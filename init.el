@@ -16,6 +16,7 @@
 (set-frame-parameter nil 'alpha '(100 . 90))
 (tool-bar-mode -1)
 (column-number-mode t)
+(setq visible-bell t)
 ; バックアップ・ファイル `*~` を作らない
 (setq make-backup-files nil)
 ; 自動保存ファイル `#filename#` を作らない

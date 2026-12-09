@@ -244,6 +244,10 @@
   :config
   (editorconfig-mode 1))
 
+(leaf ediff
+  :config
+  (setq ediff-window-setup-function #'ediff-setup-windows-plain))
+
 (leaf eglot
   :doc
   "M-, 元の場所へ戻る

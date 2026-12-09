@@ -738,6 +738,11 @@ Uses position instead of index field."
   :ensure t
   :mode ("\\.plt\\'" . gnuplot-mode))
 
+(leaf graphviz-dot-mode
+  :ensure t
+  :custom
+  (graphviz-dot-indent-width . 2))
+
 (leaf imenu-list
   :ensure t
   :custom ((imenu-list-size . 0.3)

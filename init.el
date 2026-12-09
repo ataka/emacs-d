@@ -1262,6 +1262,7 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
 (setq my-font-style 'udev-gothic)
 (setq my-font-style 'monolisa)
 (setq my-font-style 'monokomachi)
+(setq my-font-style 'tsugimono)
 ;; TTY モードではフォント管理は Emacs ではなくターミナルエミュレーターが行うので、
 ;; ここでは Graphic モードの設定のみを行います
 (when (display-graphic-p)
@@ -1348,6 +1349,59 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
     (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")
     (add-to-list 'face-font-rescale-alist `("JetBrainsMono.*" . ,(/ 130.0 120))) ; 1.083...3
 
+    (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
+
+    (nerd-icons-set-font)
+    )
+
+   ;; TsugiMonoCode80: MonoLisaCode r2 と IBM Plex Sans JP を合成し、日本語を平体 80% にしたフォント
+   ;; https://github.com/IBM/plex/releases で IBM Plex Sans JP を入手できます
+   ((eq my-font-style 'tsugimono)
+    (set-face-attribute 'default nil :family "TsugiMonoCode80" :height 120)
+    (set-fontset-font t 'japanese-jisx0213.2004-1 (font-spec :family "TsugiMonoCode80") nil 'append)
+    ;; Enclosed CJK Letters and Months (囲み CJK 文字・月): ㈱ ㈳ ㈠ ㊤ ㋀ など
+    (set-fontset-font t '(#x3200 . #x32ff) (font-spec :family "TsugiMonoCode80"))
+    ;; CJK Compatibility (CJK 互換文字): ㍉ ㌔ ㎢ ㏄ など
+    (set-fontset-font t '(#x3300 . #x33ff) (font-spec :family "TsugiMonoCode80"))
+    ;; 'monokomachi の BIZ UDGothic と同じく、これらの記号は日本語フォントの字形で表示する。
+    ;; TsugiMonoCode80 では、これらの記号は MonoLisa の半角の字形になっている。
+    ;; ‥ ※ △ ▽ ★ ☆ は MonoLisa にないので、TsugiMonoCode80 ですでに IBM Plex Sans JP の全角になっている。
+    ;; IBM Plex Sans JP は行間 (lineGap) が広く、macOS の Emacs は行間を行の高さに足す。
+    ;; :minspace t を付けて行間を足さないようにしないと、記号を含む行が高くなる。
+    (let ((ja-font (font-spec :family "IBM Plex Sans JP" :minspace t)))
+      (set-fontset-font t #x2026 ja-font) ; …
+      (set-fontset-font t #x25a0 ja-font) ; ■
+      (set-fontset-font t #x25a1 ja-font) ; □
+      (set-fontset-font t #x25b2 ja-font) ; ▲
+      (set-fontset-font t #x25bc ja-font) ; ▼
+      (set-fontset-font t #x25c6 ja-font) ; ◆
+      (set-fontset-font t #x25c7 ja-font) ; ◇
+      (set-fontset-font t #x25cb ja-font) ; ○
+      (set-fontset-font t #x25ce ja-font) ; ◎
+      (set-fontset-font t #x25cf ja-font) ; ●
+      )
+    ;; Checking
+    ;; 0123456789|
+    ;; こんにちは|
+    ;; 你好早晨①|
+    ;; ㈱㈳㈠⑴㎢|
+    ;; ○×■αд|
+    ;; 㔫华𠮷啃遼|
+    ;; ttt안녕하세요|
+
+    ;; SF Symbols
+    (set-fontset-font t nil "SF Pro Display" nil 'append)
+    ;; 変体かな
+    (set-fontset-font t nil "Noto Serif Hentaigana" nil 'append)
+    ;; check width of font with `(string-pixel-width "a")`
+    ;; IBM Plex Sans JP は幅を 1.33 倍にする (ja-font の記号用)
+    (add-to-list 'face-font-rescale-alist `("IBM Plex Sans JP" . ,(/ 160.0 120))) ; 1.333...3
+    (add-to-list 'face-font-rescale-alist `("Noto Serif Hentaigana" . ,(/ 160.0 120))) ; 1.333...3
+
+    (set-face-attribute 'fixed-pitch nil :family "JetBrainsMono Nerd Font Mono")
+    (add-to-list 'face-font-rescale-alist `("JetBrainsMono.*" . ,(/ 130.0 120))) ; 1.083...3
+
+    ;; IBM Plex Sans JP は行間 (lineGap) が広く、tab-bar などの行が高くなるので使わない
     (set-face-attribute 'variable-pitch nil :family "BIZ UDPGothic")
 
     (nerd-icons-set-font)

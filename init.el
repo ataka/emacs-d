@@ -829,7 +829,17 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
                         ))
   (markdown-command-needs-filename . t)
   (markdown-fontify-code-blocks-natively . t)
-  (markdown-header-scaling . t))
+  (markdown-header-scaling . t)
+  :config
+  ;; Font setting
+  (set-face-attribute 'markdown-header-face nil
+                      :inherit font-lock-function-name-face
+                      :font "fontset-my_header"
+                      :fontset "fontset-my_header"
+                      :weight 'bold)
+  (set-face-attribute 'markdown-link-face nil
+                      :underline nil)
+)
 
 (leaf mermaid-mode
   :doc "mmdc コマンドをインストールするために

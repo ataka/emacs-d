@@ -39,8 +39,16 @@
 
 ;; 2nd Home Row Mods -- HYPER and SUPER
 ;;
-;;     S-H                          S-H
-;; C-S Hyp Sup Alt Ctl  Ctl Alt Sup Hyp C-S
+;; ⌃ : Control (Ctrl, Ctl, C)
+;; M : Meta (Met)
+;; ⇧ : Shift (Sft)
+;; ⌘ : Command (Cmd)
+;; s : Super (Sup)
+;; H : Hyper (Hyp)
+;; A : Alternate (Alt)
+;;
+;;     ⇧-H                          ⇧-H
+;; ⌘-M Hyp Sup Alt Ctl  Ctl Alt Sup Hyp ⌘-M
 ;; Cmd Sft Met Ctl          Ctl Met Sft Cmd
 (when (boundp 'ns-right-option-modifier)
   (setq ns-right-command-modifier 'alt)

@@ -39,21 +39,28 @@
 
 ;; 2nd Home Row Mods -- HYPER and SUPER
 ;;
-;; Cmd Hyp Sup Alt Ctl  Ctl Alt Sup Hyp Cmd
-;; Cmd Sft Alt Ctl          Ctl Alt Sft Cmd
+;;     S-H                          S-H
+;; C-S Hyp Sup Alt Ctl  Ctl Alt Sup Hyp C-S
+;; Cmd Sft Met Ctl          Ctl Met Sft Cmd
 (when (boundp 'ns-right-option-modifier)
+  (setq ns-right-command-modifier 'alt)
   (setq ns-right-option-modifier 'hyper)
   (setq ns-right-control-modifier 'super)
+
   ;; Hyper
   (global-set-key (kbd "H-o") 'other-window) ; C-x o
-  (global-set-key (kbd "H-s-o") 'other-window-backward) ; C-x O
+  (global-set-key (kbd "H-O") 'other-window-backward) ; C-x O
+  (when (fboundp 'rotate-windows) ; Introduced in Emacs 31
+    (global-set-key (kbd "H-r") 'rotate-windows)      ; C-x w o ->
+    (global-set-key (kbd "H-R") 'rotate-windows-back) ; C-x w o <-
+  )
   ;; Super
   (when (fboundp 'window-layout-rotate-clockwise) ; Introduced in Emacs 31
-    (global-set-key (kbd "s-r") 'rotate-windows)      ; C-x w o ->
-    (global-set-key (kbd "s-R") 'rotate-windows-back) ; C-x w o <-
-    (global-set-key (kbd "H-s-r") 'window-layout-rotate-clockwise)  ; C-x w r <-
-    (global-set-key (kbd "H-s-R") 'window-layout-rotate-clockwise)) ; C-x w r ->
+    (global-set-key (kbd "s-r") 'window-layout-rotate-clockwise)     ; C-x w r <-
+    (global-set-key (kbd "s-R") 'window-layout-rotate-anticlockwise) ; C-x w r ->
   )
+  ;; Alt
+)
 
 ;; C-h prefix
 (define-key help-map "/" 'ispell-complete-word)

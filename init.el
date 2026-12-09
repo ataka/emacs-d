@@ -1540,6 +1540,13 @@ Copied from https://www.masteringemacs.org/article/hiding-replacing-modeline-str
 
 (add-hook 'after-change-major-mode-hook #'my-clean-mode-line)
 
+;;
+;; init-local.el
+;;
+(let ((init-local (expand-file-name "init-local.el" user-emacs-directory)))
+  (when (file-exists-p init-local)
+    (load init-local)))
+
 (provide 'init)
 
 ;;; init.el ends here

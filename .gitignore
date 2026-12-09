@@ -9,6 +9,7 @@ elpa
 eshell
 forge-database.sqlite
 image-dired
+init-local.el
 jiraid-config.el
 multisession
 kkcrc

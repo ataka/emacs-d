@@ -1071,6 +1071,25 @@ v0.2.2 を試すも動かず... 何か設定を間違えているのかしらん
                                         ;	     (set-tcode-mode-key "[" 'tcode-katakana-previous-char)
                                         ;	     (set-tcode-mode-key "]" 'tcode-mazegaki-show-yomi-region))
 
+             (defun my/tcode-on ()
+               "MacTcode をオフにして、Emacs の tcode をオンにする。"
+               (interactive)
+               (when (executable-find "macism")
+                 (call-process "macism" nil nil nil "com.apple.keylayout.ABC"))
+               (unless current-input-method
+                 (toggle-input-method)))
+
+             (defun my/tcode-off ()
+               "MacTcode をオフにして、Emacs の tcode をオフにする。"
+               (interactive)
+               (when (executable-find "macism")
+                 (call-process "macism" nil nil nil "com.apple.keylayout.ABC"))
+               (when current-input-method
+                 (toggle-input-method)))
+
+             (global-set-key (kbd "<f17>") #'my/tcode-off) ; Opt + Shift + t -> F17
+             (global-set-key (kbd "<f18>") #'my/tcode-on)  ; Opt + Shift + n -> F18
+
              (defun my/tcode-set-cursor-color ()
                (let ((tcode-mode-p tcode-mode)
                      (hl-line-mode-p (and (boundp 'hl-line-mode) hl-line-mode)))
